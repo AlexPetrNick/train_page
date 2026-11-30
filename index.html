@@ -244,6 +244,39 @@ main .wrap { padding-bottom: 110px }
     [light(B_w3), C(8), light(A_w3), M(), light(B_w3), W("60–90 мин"), R("Замерь талию и сфотографируйся, пришли цифры, соберу следующий цикл.")]
   ];
 
+  // План 1–12 декабря: разные силовые, без покупки нового инвентаря.
+  EX.walkout = { n: "Шаги пятками из ягодичного моста", gif: null, v: "CzR2y5NV_9Q", tip: "" };
+  EX.wallsit = { n: "Стульчик у стены", gif: null, v: "6Li55TURhVg", tip: "" };
+  const STRETCH = {
+    legs: ["RsNsIiNa6rY", "Ноги · 5 минут"],
+    upper: ["0ZkuKwjyWtI", "Верх тела · 5 минут"],
+    full: ["QF7pYMrGeCY", "Всё тело · 5 минут"]
+  };
+  const decStrength = (label, list, stretch) => ({ kind: "S", label, list, stretch, shoulderCare: true, december: true });
+  const DEC_A = decStrength("A", [
+    ["lunge", "4 × 8–12 на ногу"], ["pike", "3 × 6–10"], ["thrust", "3 × 15–20"],
+    ["superman", "3 × 12–15"], ["rcrunch", "3 × 12–18"], ["side", "3 × 30–45 сек на сторону"]
+  ], "legs");
+  const DEC_B = decStrength("B", [
+    ["squat", "4 × 15–20"], ["rlunge", "3 × 10–12 на ногу"], ["bridge1", "3 × 12–15 на ногу"],
+    ["ytw", "3 круга по 8–10"], ["climber", "3 × 35–45 сек"], ["plank", "3 × 40–60 сек"]
+  ], "upper");
+  const DEC_C = decStrength("C", [
+    ["walkout", "3 × 6–8"], ["lunge", "3 × 10–12 на ногу"], ["pike", "3 × 6–10"],
+    ["wallsit", "3 × 40–60 сек"], ["superman", "3 × 12–15"], ["rcrunch", "3 × 12–18"],
+    ["side", "3 × 30–45 сек на сторону"]
+  ], "full");
+  const decCardio = easy => ({ kind: "K", easy, shoulderCare: true, december: true });
+  const decRest = () => ({ kind: "R", shoulderCare: true, december: true });
+  const DEC_PLAN = {
+    "2026-12-01": DEC_A, "2026-12-02": decCardio(false),
+    "2026-12-03": DEC_B, "2026-12-04": decRest(),
+    "2026-12-05": DEC_C, "2026-12-06": decCardio(true),
+    "2026-12-07": decRest(), "2026-12-08": { ...DEC_A, progress: true },
+    "2026-12-09": decCardio(false), "2026-12-10": { ...DEC_B, progress: true },
+    "2026-12-11": decRest(), "2026-12-12": { ...DEC_C, progress: true }
+  };
+
   // утренняя зарядка по календарному дню (0 = вс)
   const MORNING = {
     1: ["IYtubDQenJk", "Энергичная, 15 мин"], 2: ["jTtBY4syEYs", "Лёгкая, 10 мин"], 3: ["qP3qobZJZQI", "Активная, 12 мин"],
@@ -364,7 +397,8 @@ main .wrap { padding-bottom: 110px }
       "2026-11-28": { ...STRENGTH_C, shoulderCare: true },
       "2026-11-29": { kind: "R", shoulderCare: true }
     };
-    session = revisedWeek[curKey] || session;
+    session = DEC_PLAN[curKey] || revisedWeek[curKey] || session;
+    inCycle = !!session;
     const mon = new Date(cur); mon.setDate(cur.getDate() - ((cur.getDay() + 6) % 7));
     weekKeys = Array.from({ length: 7 }, (_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return key(d); });
     const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
@@ -376,31 +410,49 @@ main .wrap { padding-bottom: 110px }
 
     tasks = []; blocks.textContent = ""; chip.className = "chip";
     const dateStr = DOW[cur.getDay()] + ", " + cur.getDate() + " " + MON[cur.getMonth()];
-    sub.textContent = dateStr[0].toUpperCase() + dateStr.slice(1) + (inCycle ? " · неделя " + (week + 1) + " из 4" : "");
+    sub.textContent = dateStr[0].toUpperCase() + dateStr.slice(1) + (session && session.december ? " · план 1–12 декабря" : inCycle ? " · неделя " + (week + 1) + " из 4" : "");
 
     const m = MORNING[cur.getDay()];
     blocks.append(block("morning", "Утренняя зарядка", m[1] + " · Ivan Krasavin", [
       vbtn(m[0], "Включить зарядку"),
       el("div", { class: "links" }, MORE.map(([id, t]) => vlink(id, t))),
-      session && session.shoulderCare ? el("p", { class: "note", text: "Зарядку сохраняем. Временно сокращай длительное удержание рук; движения, вызывающие боль в плечах, пропускай. Остальную часть выполняй в комфортном темпе." }) : null
+      session && session.shoulderCare ? el("p", { class: "note", text: "Зарядку сохраняем каждый день. Длительность удержаний регулируй сам; движения, вызывающие боль в плечах, пропускай." }) : null
     ]));
 
     if (!inCycle) {
-      title.textContent = dayIdx < 0 ? "Цикл ещё не начался" : "Цикл 1 закончен";
+      title.textContent = dayIdx < 0 ? "Цикл ещё не начался" : "Текущий план завершён";
       chip.textContent = "Пауза";
-      blocks.append(el("section", { class: "block" }, el("p", { class: "note", text: dayIdx < 0 ? "План стартовал 3 ноября." : "Пришли талию, средний вес и фото, и я соберу план на следующие 4 недели. Пока держи шаги и утреннюю зарядку." })));
+      blocks.append(el("section", { class: "block" }, el("p", { class: "note", text: dayIdx < 0 ? "План стартовал 3 ноября." : "Пришли замер талии и впечатления от тренировок, чтобы составить следующий план. Вес для этого не нужен." })));
     } else if (session.kind === "A" || session.kind === "B" || session.kind === "S") {
       title.textContent = "Силовая " + (session.label || session.kind) + (session.light ? ", разгрузка" : "");
       chip.textContent = "Силовая"; chip.className = "chip hot";
-      const meta = (session.light ? "По 2–3 подхода, с запасом 3 повтора. " : "") + "Разминка 8–10 мин, отдых между подходами 60–90 сек, в конце 5 мин растяжки.";
+      const meta = session.december ? "Основная часть около 35–50 мин. Отдых 60–120 сек, оставляй 1–3 повтора в запасе. Объём сокращай сам по ощущениям." : (session.light ? "По 2–3 подхода, с запасом 3 повтора. " : "") + "Разминка 8–10 мин, отдых между подходами 60–90 сек, в конце 5 мин растяжки.";
+      blocks.append(block("warmup", "Разминка перед силовой · 5 минут", "Oliver Sjostrom · стоя · без инвентаря", [
+        vbtn("cmple9fw65w", "Включить разминку · 5 мин")
+      ]));
       blocks.append(block("workout", "Силовая " + (session.label || session.kind), meta, session.list.map(([k, r, nm]) => exRow(k, r, nm))));
       if (session.shoulderCare)
         blocks.append(el("p", { class: "note", text: "Полный список сохранён. Сам выбирай, что сократить или пропустить. При боли в плечах останови вызывающее её упражнение." }));
-      blocks.append(block("cooldown", "Растяжка после силовой · 5 минут", "Oliver Sjostrom · всё тело · без инвентаря", [
-        vbtn("QF7pYMrGeCY", "Включить растяжку · 5 мин"),
-        el("a", { class: "vlink", href: YT("QF7pYMrGeCY"), target: "_blank", rel: "noopener", text: "Открыть на YouTube" }),
-        el("p", { class: "note", text: "Комфортное натяжение, без боли. Отмечай отдельно после выполнения." })
+      if (session.progress)
+        blocks.append(el("p", { class: "note", text: "Если прошлый раз все подходы получились уверенно и без боли — добавь 1 повтор в подходе или 5 секунд в удержании. Иначе повтори прежний объём; всё одновременно не увеличивай." }));
+      const stretch = STRETCH[session.stretch] || STRETCH.full;
+      blocks.append(block("cooldown", "Растяжка после силовой · 5 минут", stretch[1], [
+        vbtn(stretch[0], "Включить растяжку · 5 мин"),
+        el("div", { class: "links" }, Object.values(STRETCH).map(([id, name]) => vlink(id, name))),
+        el("a", { class: "vlink", href: YT(stretch[0]), target: "_blank", rel: "noopener", text: "Открыть на YouTube" }),
+        el("p", { class: "note", text: "Комфортное натяжение без боли. Можно выбрать другой вариант растяжки." })
       ]));
+    } else if (session.kind === "K") {
+      title.textContent = session.easy ? "Спокойное кардио · 20–25 минут" : "Кардио · около 30 минут";
+      chip.textContent = "Кардио";
+      blocks.append(block("warmup", "Разминка перед кардио · 5 минут", "Oliver Sjostrom · без инвентаря", [
+        vbtn("cmple9fw65w", "Включить разминку")
+      ]));
+      blocks.append(block("workout", session.easy ? "Спокойное кардио · 15–20 минут после разминки" : "Кардио · 20 раундов", session.easy ? "Комфортный шаг на месте или прогулка. Темп позволяет говорить полными предложениями." : "30 сек работа / 30 сек спокойный шаг: 20 раундов = 20 минут. С разминкой и заминкой около 30 минут. Скакалка и высокое поднимание бедра примерно 50/50; при усталости — только шаг.", [
+        el("div", { class: "links" }, vlink("qct-gB6bukE", "Скакалка"), vlink("Y1khBnXE83Q", "Шаг / высокое поднимание бедра")),
+        el("p", { class: "note", text: "Не нужно компенсировать дождь или недобранные шаги увеличением длительности." })
+      ]));
+      blocks.append(block("cooldown", "Заминка · до 5 минут", "Спокойное завершение без боли", [vbtn(STRETCH.full[0], "Включить заминку")]));
     } else if (session.kind === "C" && session.recovery) {
       title.textContent = "Лёгкое кардио · 15–20 минут";
       chip.textContent = "Восстановление";
@@ -429,7 +481,7 @@ main .wrap { padding-bottom: 110px }
     }
 
     if (inCycle && session.kind !== "A" && session.kind !== "B" && session.kind !== "S")
-      blocks.append(block("pushups", session.shoulderCare ? "Отжимания · необязательно" : "100 отжиманий", session.shoulderCare ? "Цель 100 временно отменена. Счётчик оставлен по твоему желанию. При боли — остановись; оцени плечи и следующим утром." : "Подходами по 10–15, максимум 20. С правильной техникой.", pushCounter(!!session.shoulderCare)));
+      blocks.append(block("pushups", session.shoulderCare ? "Отжимания · необязательно" : "100 отжиманий", session.shoulderCare ? "Счётчик сохранён. Не добирай повторы через боль или выраженную усталость; учитывай нагрузку силовых и зарядки." : "Подходами по 10–15, максимум 20. С правильной техникой.", pushCounter(!!session.shoulderCare)));
 
     if (inCycle && session.kind !== "A" && session.kind !== "B" && session.kind !== "S" && !session.recovery && !session.shoulderCare)
       blocks.append(block("shoulders", "Плечи, 5 мин", "Укрепляем выносливость плеч. Плечи всё время опущены от ушей, жжение нормально, острая боль или онемение — стоп.", [
@@ -497,7 +549,7 @@ main .wrap { padding-bottom: 110px }
     document.getElementById("sWork").textContent = work + " из 5";
     document.getElementById("sWorkMin").textContent = wmin ? fmt(wmin) + " мин" : " ";
     document.getElementById("sWeight").textContent = weights.length ? (weights.reduce((a, b) => a + b, 0) / weights.length).toFixed(1) : "—";
-    document.getElementById("sWeightNote").textContent = weights.length ? "среднее за " + weights.length + " дн." : "взвешивайся утром";
+    document.getElementById("sWeightNote").textContent = weights.length ? "среднее за " + weights.length + " дн." : "прогресс оцениваем по талии";
     const max = Math.max(12000, ...bars);
     const spark = document.getElementById("spark"); spark.textContent = "";
     bars.forEach((v, i) => {
