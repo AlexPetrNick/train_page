@@ -266,15 +266,32 @@ main .wrap { padding-bottom: 110px }
     ["wallsit", "3 × 40–60 сек"], ["superman", "3 × 12–15"], ["rcrunch", "3 × 12–18"],
     ["side", "3 × 30–45 сек на сторону"]
   ], "full");
+  // Корректировки после тренировки 1 декабря; выполненная A остаётся в истории.
+  EX.singlethrust = { n: "Мост от табуретки на одной ноге", gif: null, v: "BPtFR9TEGDU", tip: "" };
+  EX.archhold = { n: "Супермен · удержание", gif: null, v: "r7u7aofrP3g", tip: "" };
+  EX.hollow = { n: "Полая лодочка · Hollow hold", gif: null, v: "4xRpGgttca8", tip: "" };
+  const adjustAfterDec1 = (training, isA = false) => ({
+    ...training,
+    list: training.list.map(([k, reps, name]) => {
+      if (isA && k === "thrust") return ["singlethrust", "3 × 8–10 на ногу"];
+      if (k === "superman") return ["archhold", "3 × 25–40 сек"];
+      if (k === "rcrunch") return ["hollow", "3 × 20–30 сек"];
+      if (k === "side") return ["side", "3 × 45 сек на сторону"];
+      return [k, reps, name];
+    })
+  });
+  const DEC_A_UPDATED = adjustAfterDec1(DEC_A, true);
+  const DEC_C_UPDATED = adjustAfterDec1(DEC_C);
+
   const decCardio = easy => ({ kind: "K", easy, shoulderCare: true, december: true });
   const decRest = () => ({ kind: "R", shoulderCare: true, december: true });
   const DEC_PLAN = {
     "2026-12-01": DEC_A, "2026-12-02": decCardio(false),
     "2026-12-03": DEC_B, "2026-12-04": decRest(),
-    "2026-12-05": DEC_C, "2026-12-06": decCardio(true),
-    "2026-12-07": decRest(), "2026-12-08": { ...DEC_A, progress: true },
+    "2026-12-05": DEC_C_UPDATED, "2026-12-06": decCardio(true),
+    "2026-12-07": decRest(), "2026-12-08": DEC_A_UPDATED,
     "2026-12-09": decCardio(false), "2026-12-10": { ...DEC_B, progress: true },
-    "2026-12-11": decRest(), "2026-12-12": { ...DEC_C, progress: true }
+    "2026-12-11": decRest(), "2026-12-12": { ...DEC_C_UPDATED, progress: true }
   };
 
   // утренняя зарядка по календарному дню (0 = вс)
