@@ -284,6 +284,20 @@
     "rcrunch": "Слишком легко",
     "side": "Ок, выполнял по 45 секунд"
    }
+  },
+  "2026-12-02": {
+   "steps": 27640,
+   "activeMin": 262,
+   "activeKcal": 1775,
+   "kcal": 2867,
+   "km": 16.92,
+   "workout": "Кардио",
+   "workoutMin": 37,
+   "workoutDuration": "36:59",
+   "workoutTimerDuration": "36:56",
+   "workoutKcal": 403,
+   "hrAvg": 144,
+   "hrMax": 174
   }
  }
 }
