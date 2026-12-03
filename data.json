@@ -298,6 +298,22 @@
    "workoutKcal": 403,
    "hrAvg": 144,
    "hrMax": 174
+  },
+  "2026-12-03": {
+   "steps": 10594,
+   "activeMin": 155,
+   "activeKcal": 1080,
+   "kcal": 2667,
+   "km": 7.02,
+   "workout": "Силовая B",
+   "workoutMin": 54,
+   "workoutDuration": "54:16",
+   "workoutTimerDuration": "54:16",
+   "workoutElapsedDuration": "1:01:12",
+   "workoutKcal": 441,
+   "workoutTotalKcal": 450,
+   "hrAvg": 115,
+   "hrMax": 158
   }
  }
 }
