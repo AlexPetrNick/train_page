@@ -244,7 +244,7 @@ main .wrap { padding-bottom: 110px }
     [light(B_w3), C(8), light(A_w3), M(), light(B_w3), W("60–90 мин"), R("Замерь талию и сфотографируйся, пришли цифры, соберу следующий цикл.")]
   ];
 
-  // План 1–12 декабря: разные силовые, без покупки нового инвентаря.
+  // План 1–13 декабря (сдвиг с 5 декабря): разные силовые, без покупки нового инвентаря.
   EX.walkout = { n: "Шаги пятками из ягодичного моста", gif: null, v: "CzR2y5NV_9Q", tip: "" };
   EX.wallsit = { n: "Стульчик у стены", gif: null, v: "6Li55TURhVg", tip: "" };
   const STRETCH = {
@@ -288,10 +288,11 @@ main .wrap { padding-bottom: 110px }
   const DEC_PLAN = {
     "2026-12-01": DEC_A, "2026-12-02": decCardio(false),
     "2026-12-03": DEC_B, "2026-12-04": decRest(),
-    "2026-12-05": DEC_C_UPDATED, "2026-12-06": decCardio(true),
-    "2026-12-07": decRest(), "2026-12-08": DEC_A_UPDATED,
-    "2026-12-09": decCardio(false), "2026-12-10": { ...DEC_B, progress: true },
-    "2026-12-11": decRest(), "2026-12-12": { ...DEC_C_UPDATED, progress: true }
+    "2026-12-05": decRest(), "2026-12-06": DEC_C_UPDATED,
+    "2026-12-07": decCardio(true), "2026-12-08": decRest(),
+    "2026-12-09": DEC_A_UPDATED, "2026-12-10": decCardio(false),
+    "2026-12-11": { ...DEC_B, progress: true }, "2026-12-12": decRest(),
+    "2026-12-13": { ...DEC_C_UPDATED, progress: true }
   };
 
   // утренняя зарядка по календарному дню (0 = вс)
@@ -427,7 +428,7 @@ main .wrap { padding-bottom: 110px }
 
     tasks = []; blocks.textContent = ""; chip.className = "chip";
     const dateStr = DOW[cur.getDay()] + ", " + cur.getDate() + " " + MON[cur.getMonth()];
-    sub.textContent = dateStr[0].toUpperCase() + dateStr.slice(1) + (session && session.december ? " · план 1–12 декабря" : inCycle ? " · неделя " + (week + 1) + " из 4" : "");
+    sub.textContent = dateStr[0].toUpperCase() + dateStr.slice(1) + (session && session.december ? " · план 1–13 декабря" : inCycle ? " · неделя " + (week + 1) + " из 4" : "");
 
     const m = MORNING[cur.getDay()];
     blocks.append(block("morning", "Утренняя зарядка", m[1] + " · Ivan Krasavin", [
