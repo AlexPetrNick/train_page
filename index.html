@@ -247,6 +247,23 @@ main .wrap { padding-bottom: 110px }
   // План 1–13 декабря (сдвиг с 5 декабря): разные силовые, без покупки нового инвентаря.
   EX.walkout = { n: "Шаги пятками из ягодичного моста", gif: null, v: "CzR2y5NV_9Q", tip: "" };
   EX.wallsit = { n: "Стульчик у стены", gif: null, v: "6Li55TURhVg", tip: "" };
+  const WARMUPS = [
+    { id: "9eydA0oKJa0", name: "Tom Peto · всё тело", duration: "~5 мин", focus: "full" },
+    { id: "Y8Vl5plOQDY", name: "Rowan Row · всё тело", duration: "~5 мин", focus: "full" },
+    { id: "4AJhkNwU_38", name: "Alex Crockford · всё тело", duration: "~5 мин", focus: "full" },
+    { id: "_6-k5-w1bZw", name: "TIFF x DAN · всё тело", duration: "~5 мин", focus: "full" },
+    { id: "iB0dJwAWdtQ", name: "Joe Wicks · перед кардио", duration: "~4 мин", focus: "full" },
+    { id: "0UaaTVKpd2g", name: "Oliver Sjostrom · вариант 2025", duration: "~5 мин", focus: "full" },
+    { id: "cmple9fw65w", name: "Oliver Sjostrom · классическая", duration: "~5 мин", focus: "full" },
+    { id: "k9MY1ijAvGo", name: "Tom Peto · верх тела", duration: "~5 мин", focus: "upper" },
+    { id: "QLkLKfL_7F0", name: "Tom Peto · ноги", duration: "~5 мин", focus: "lower" }
+  ];
+  const warmupForDate = date => {
+    const pool = WARMUPS.filter(w => w.focus === "full");
+    const day = Math.round((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(2026, 11, 6)) / 864e5);
+    return pool[((day % pool.length) + pool.length) % pool.length];
+  };
+
   const STRETCH = {
     legs: ["RsNsIiNa6rY", "Ноги · 5 минут"],
     upper: ["0ZkuKwjyWtI", "Верх тела · 5 минут"],
@@ -326,6 +343,16 @@ main .wrap { padding-bottom: 110px }
   };
   const vbtn = (id, label) => el("a", { class: "vbtn", href: YT(id), "data-yt": id, text: label || "Смотреть видео" });
   const vlink = (id, t) => el("a", { class: "vlink", href: YT(id), "data-yt": id, text: t });
+  function warmupCard(type, date) {
+    const selected = warmupForDate(date);
+    return block("warmup", "Разминка перед " + type + " · 4–5 минут", selected.name + " · " + selected.duration, [
+      vbtn(selected.id, "Включить разминку"),
+      el("details", {}, el("summary", { text: "Выбрать другую разминку · 9 видео" }),
+        el("div", { class: "links" }, WARMUPS.map(w => vlink(w.id, w.name + " · " + w.duration)))),
+      el("p", { class: "note", text: "Одного видео достаточно. Основной вариант меняется по дням; в списке есть отдельные варианты для верха тела и ног. Болезненные движения пропускай." })
+    ]);
+  }
+
   document.addEventListener("click", e => {
     const a = e.target.closest && e.target.closest("[data-yt]"); if (!a) return;
     e.preventDefault();
@@ -445,9 +472,7 @@ main .wrap { padding-bottom: 110px }
       title.textContent = "Силовая " + (session.label || session.kind) + (session.light ? ", разгрузка" : "");
       chip.textContent = "Силовая"; chip.className = "chip hot";
       const meta = session.december ? "Основная часть около 35–50 мин. Отдых 60–120 сек, оставляй 1–3 повтора в запасе. Объём сокращай сам по ощущениям." : (session.light ? "По 2–3 подхода, с запасом 3 повтора. " : "") + "Разминка 8–10 мин, отдых между подходами 60–90 сек, в конце 5 мин растяжки.";
-      blocks.append(block("warmup", "Разминка перед силовой · 5 минут", "Oliver Sjostrom · стоя · без инвентаря", [
-        vbtn("cmple9fw65w", "Включить разминку · 5 мин")
-      ]));
+      blocks.append(warmupCard("силовой", cur));
       blocks.append(block("workout", "Силовая " + (session.label || session.kind), meta, session.list.map(([k, r, nm]) => exRow(k, r, nm))));
       if (session.shoulderCare)
         blocks.append(el("p", { class: "note", text: "Полный список сохранён. Сам выбирай, что сократить или пропустить. При боли в плечах останови вызывающее её упражнение." }));
@@ -463,9 +488,7 @@ main .wrap { padding-bottom: 110px }
     } else if (session.kind === "K") {
       title.textContent = session.easy ? "Спокойное кардио · 20–25 минут" : "Кардио · около 30 минут";
       chip.textContent = "Кардио";
-      blocks.append(block("warmup", "Разминка перед кардио · 5 минут", "Oliver Sjostrom · без инвентаря", [
-        vbtn("cmple9fw65w", "Включить разминку")
-      ]));
+      blocks.append(warmupCard("кардио", cur));
       blocks.append(block("workout", session.easy ? "Спокойное кардио · 15–20 минут после разминки" : "Кардио · 20 раундов", session.easy ? "Комфортный шаг на месте или прогулка. Темп позволяет говорить полными предложениями." : "30 сек работа / 30 сек спокойный шаг: 20 раундов = 20 минут. С разминкой и заминкой около 30 минут. Скакалка и высокое поднимание бедра примерно 50/50; при усталости — только шаг.", [
         el("div", { class: "links" }, vlink("qct-gB6bukE", "Скакалка"), vlink("Y1khBnXE83Q", "Шаг / высокое поднимание бедра")),
         el("p", { class: "note", text: "Не нужно компенсировать дождь или недобранные шаги увеличением длительности." })
