@@ -300,6 +300,18 @@ main .wrap { padding-bottom: 110px }
   const DEC_A_UPDATED = adjustAfterDec1(DEC_A, true);
   const DEC_C_UPDATED = adjustAfterDec1(DEC_C);
 
+  // После обратной связи 6 декабря: чередуем повторы и удержания.
+  const DEC_A_AFTER_DEC6 = { ...DEC_A_UPDATED, list: [
+    ["lunge", "4 × 8–12 на ногу"], ["archhold", "3 × 30 сек"],
+    ["pike", "3 × 6–10"], ["hollow", "3 × 30 сек"],
+    ["singlethrust", "3 × 8–10 на ногу"], ["side", "3 × 45 сек на сторону"]
+  ] };
+  const DEC_C_AFTER_DEC6 = { ...DEC_C_UPDATED, list: [
+    ["lunge", "3 × 10–12 на ногу"], ["archhold", "3 × 30 сек"],
+    ["pike", "3 × 6–10"], ["wallsit", "3 × 40 сек"],
+    ["singlethrust", "3 × 8–10 на ногу"], ["hollow", "3 × 30 сек"]
+  ] };
+
   const decCardio = easy => ({ kind: "K", easy, shoulderCare: true, december: true });
   const decRest = () => ({ kind: "R", shoulderCare: true, december: true });
   const DEC_PLAN = {
@@ -307,9 +319,9 @@ main .wrap { padding-bottom: 110px }
     "2026-12-03": DEC_B, "2026-12-04": decRest(),
     "2026-12-05": decRest(), "2026-12-06": DEC_C_UPDATED,
     "2026-12-07": decCardio(true), "2026-12-08": decRest(),
-    "2026-12-09": DEC_A_UPDATED, "2026-12-10": decCardio(false),
+    "2026-12-09": DEC_A_AFTER_DEC6, "2026-12-10": decCardio(false),
     "2026-12-11": { ...DEC_B, progress: true }, "2026-12-12": decRest(),
-    "2026-12-13": { ...DEC_C_UPDATED, progress: true }
+    "2026-12-13": DEC_C_AFTER_DEC6
   };
 
   // утренняя зарядка по календарному дню (0 = вс)
