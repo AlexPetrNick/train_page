@@ -1,0 +1,300 @@
+[
+  {
+    "file": "raw/exercises_en.json",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/dist/exercises.json",
+    "git_blob_sha": "475e86e10d37e824970efe31731f8727c742e776",
+    "sha256": "a91c7e6358e0694077d99b80861da0f38cd62987504e8bff55b15fc4deb32b59",
+    "bytes": 1008886,
+    "available": true
+  },
+  {
+    "file": "raw/exercises_ru.json",
+    "url": "https://github.com/leadpioneer/RU-free-exercise-db/blob/main/dist/exercises.ru.json",
+    "git_blob_sha": "6c837d0acd78e591bec3b039ffa1efe1e6d39e91",
+    "sha256": "d25f99ed6707e26d6dc7a9cd23fcd81efc459c9620506566e9953504e5863cb2",
+    "bytes": 2450763,
+    "available": true
+  },
+  {
+    "file": "raw/nutrients.csv",
+    "url": "https://github.com/j2kun/lp-diet/blob/main/nutrients.csv",
+    "git_blob_sha": "9f4eda7e2d1cd1b5a4e6bc0e7c309cb4639193e9",
+    "sha256": "c666946940673a2d2839c6e08d88c5b2e367a9c93029eb42ea097d02ee65f88c",
+    "bytes": 176216,
+    "available": true
+  },
+  {
+    "file": "raw/open_food_calories.json",
+    "url": "https://github.com/chpalitom09-bot/Open-food-calories/blob/main/data/Open-food-calories.json",
+    "git_blob_sha": "520da83e7adc0e8d07d46666961ec7d7e074944f",
+    "sha256": "9335c953538da002b99a070c6c57c246df95da9211229136f8fdb2468728798e",
+    "bytes": 2491296,
+    "available": true
+  },
+  {
+    "file": "raw/exercise_LICENSE.txt",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/LICENSE.md",
+    "git_blob_sha": "fdddb29aa445bf3d6a5d843d6dd77e10a9f99657",
+    "sha256": "930bf24ab4ee2d2afe2d1bdff27320f3e84f90ae0a2fd2f0c53ac0a594c9b9ec",
+    "bytes": 1212,
+    "available": true
+  },
+  {
+    "file": "raw/open_food_LICENSE.txt",
+    "url": "https://github.com/chpalitom09-bot/Open-food-calories/blob/main/LICENSE",
+    "git_blob_sha": "1a672be9268a19a3103196c25bd165c137c27150",
+    "sha256": "e4cfdb63f2539a78afb19dd1a76c66fe243bc9def4383fe8af3b29b61ebdfe52",
+    "bytes": 1064,
+    "available": true
+  },
+  {
+    "file": "raw/calories.csv",
+    "url": "https://raw.githubusercontent.com/PythonCharmers/PythonCharmersData/master/calories.csv",
+    "final_url": "https://raw.githubusercontent.com/PythonCharmers/PythonCharmersData/master/calories.csv",
+    "content_type": "text/plain; charset=utf-8",
+    "status": "downloaded",
+    "bytes": 48168,
+    "sha256": "6747a675d994ebe116b37abd9e487142f90427ee75275910ed6d9d9f950e532b",
+    "available": true
+  },
+  {
+    "file": "raw/fao_adults.html",
+    "url": "https://www.fao.org/4/y5686e/y5686e07.htm",
+    "final_url": "https://www.fao.org/4/y5686e/y5686e07.htm",
+    "content_type": "text/html",
+    "status": "downloaded",
+    "bytes": 49303,
+    "sha256": "1f99006da420ea89404d6c30540c6488e6c61501d13a6e45b06779b63b133f83",
+    "available": true
+  },
+  {
+    "file": "raw/fao_bmr.html",
+    "url": "https://www.fao.org/4/y5686e/y5686e0e.htm",
+    "final_url": "https://www.fao.org/4/y5686e/y5686e0e.htm",
+    "content_type": "text/html",
+    "status": "downloaded",
+    "bytes": 110395,
+    "sha256": "d4c70a731761427fde424aa9ee06f8265c5739e003dd1e2b01f65721380908f5",
+    "available": true
+  },
+  {
+    "file": "raw/dietary_guidelines.pdf",
+    "url": "https://www.realfood.gov/documents/DGA.pdf",
+    "final_url": "https://www.realfood.gov/documents/DGA.pdf",
+    "content_type": "application/pdf",
+    "status": "downloaded",
+    "bytes": 3422452,
+    "sha256": "c34f1bec5c9416265670b7fcb24556bb8616ba95e8de2f2890460b6bbca1a472",
+    "available": true
+  },
+  {
+    "file": "raw/wger_languages.json",
+    "url": "https://wger.de/api/v2/language/?limit=100",
+    "final_url": "https://wger.de/api/v2/language/?limit=100",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 2729,
+    "sha256": "b55ad84b1956cda7182dae3fbfe5b52f0bc0c9e7fe4e291d8dccfdbad37adcef",
+    "available": true
+  },
+  {
+    "file": "raw/wger_muscles.json",
+    "url": "https://wger.de/api/v2/muscle/?limit=100",
+    "final_url": "https://wger.de/api/v2/muscle/?limit=100",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 3870,
+    "sha256": "b4e414f2adb9a0d2ef8a89121810563ec889758d7dc46fea42edc7d4fdb1bf63",
+    "available": true
+  },
+  {
+    "file": "raw/wger_equipment.json",
+    "url": "https://wger.de/api/v2/equipment/?limit=100",
+    "final_url": "https://wger.de/api/v2/equipment/?limit=100",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 414,
+    "sha256": "cf6ca47ffdf47481b23db6730bf6523db74c0ec708a6f9e78f6b2275cbe248dc",
+    "available": true
+  },
+  {
+    "file": "raw/lp_diet_readme.txt",
+    "url": "https://raw.githubusercontent.com/j2kun/lp-diet/main/README.md",
+    "final_url": "https://raw.githubusercontent.com/j2kun/lp-diet/main/README.md",
+    "content_type": "text/plain; charset=utf-8",
+    "status": "downloaded",
+    "bytes": 199,
+    "sha256": "9de7e8696bfc9b821dabba89d6685b90aa55ad5015a2588569b25542deaa3918",
+    "available": true
+  },
+  {
+    "file": "raw/PMC4278349.xml",
+    "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC4278349/unicode",
+    "final_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC4278349/unicode",
+    "content_type": "text/xml",
+    "status": "downloaded",
+    "bytes": 293510,
+    "sha256": "8d1dac8eedd5f6079c4b58e2fc0452f0fc7cd1a51d3972c48b5f63a7cb838455",
+    "available": true
+  },
+  {
+    "file": "raw/PMC6616272.xml",
+    "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC6616272/unicode",
+    "final_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC6616272/unicode",
+    "content_type": "text/xml",
+    "status": "downloaded",
+    "bytes": 55224,
+    "sha256": "c7606ce763d302d235d51557983ce859a635ccbb777ed79e25a96ff31771929c",
+    "available": true
+  },
+  {
+    "file": "raw/PMC5477153.xml",
+    "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC5477153/unicode",
+    "final_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC5477153/unicode",
+    "content_type": "text/xml",
+    "status": "downloaded",
+    "bytes": 252037,
+    "sha256": "dbf578db396fd6181354c9b727c4ad59cc2c250eb4b9c1946aaf4d704184cbf9",
+    "available": true
+  },
+  {
+    "file": "raw/PMC5470183.xml",
+    "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC5470183/unicode",
+    "final_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC5470183/unicode",
+    "content_type": "text/xml",
+    "status": "downloaded",
+    "bytes": 214356,
+    "sha256": "fb3c1feb4bf5f189333b73c188206f5971f31d483ffc351b19d47c6810e33f99",
+    "available": true
+  },
+  {
+    "file": "raw/PMC5469049.xml",
+    "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC5469049/unicode",
+    "final_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC5469049/unicode",
+    "content_type": "text/xml",
+    "status": "downloaded",
+    "bytes": 223387,
+    "sha256": "35ac179cc2602f833c36e7f305a93c2a6c1521e7c6839480b74c25ff81280fa2",
+    "available": true
+  },
+  {
+    "file": "raw/PMC5596471.xml",
+    "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC5596471/unicode",
+    "final_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC5596471/unicode",
+    "content_type": "text/xml",
+    "status": "downloaded",
+    "bytes": 243265,
+    "sha256": "ebb3642ed859b0e14ee280d7e9d6fce446bdbd741a87fc770d9b2131944724be",
+    "available": true
+  },
+  {
+    "file": "raw/PMC9528903.xml",
+    "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC9528903/unicode",
+    "final_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC9528903/unicode",
+    "content_type": "text/xml",
+    "status": "downloaded",
+    "bytes": 102813,
+    "sha256": "0d3a9e8c36d98478b0563a855cf51ad4ed8e6a05b4548dfd5589d4fa0aa5eed4",
+    "available": true
+  },
+  {
+    "file": "raw/wger_exercises_1.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 1102290,
+    "sha256": "fd30459da3edab9fb03c7eaa13f16e72675574ad9172cc6a3119d0bd0573aa34",
+    "available": true
+  },
+  {
+    "file": "raw/wger_exercises_2.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=100",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=100",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 883902,
+    "sha256": "9b9e558fad9236aac323b503e62e396b021b07a7443d44baed9b2773aec8407e",
+    "available": true
+  },
+  {
+    "file": "raw/wger_exercises_3.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=200",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=200",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 1080029,
+    "sha256": "4693d0067d669dab5d0ea8932935fbfdf40053d06662d31b61588475cf22ce93",
+    "available": true
+  },
+  {
+    "file": "raw/wger_exercises_4.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=300",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=300",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 720395,
+    "sha256": "616dc1a753920a57868b0aa747f12587a7b74a8afca92697cbbd3d474d0a57cc",
+    "available": true
+  },
+  {
+    "file": "raw/wger_exercises_5.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=400",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=400",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 671979,
+    "sha256": "7cf1bf0f4e862ddf75112a79b0744fd1e1d82eee01594d5b8e27ab542e24ec3e",
+    "available": true
+  },
+  {
+    "file": "raw/wger_exercises_6.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=500",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=500",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 694811,
+    "sha256": "af5eb6ed1ff6766a8982008bd97f07c390a621c4ebd6cd25380db527ea398910",
+    "available": true
+  },
+  {
+    "file": "raw/wger_exercises_7.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=600",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=600",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 734369,
+    "sha256": "e8eabdfd3b4d350d99b4d34d129ca3dfa1417bddf95f4e54d14ea34dce7300ca",
+    "available": true
+  },
+  {
+    "file": "raw/wger_exercises_8.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=700",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=700",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 583593,
+    "sha256": "c0e4b7aa30cb1d7ca8408241f6d15afadb6f5540c58261a33d29e8969eea4122",
+    "available": true
+  },
+  {
+    "file": "raw/wger_exercises_9.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=800",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=800",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 388512,
+    "sha256": "084a71e544da61731408c4ef477d8083b8b94f4328ead629681fb096f00262f7",
+    "available": true
+  },
+  {
+    "file": "raw/wger_exercises_10.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=900",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=900",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 222948,
+    "sha256": "ef182506b632871d6f35a3cdea1f16c565dd3cae7826c8a0e1e3dde325e5c221",
+    "available": true
+  }
+]

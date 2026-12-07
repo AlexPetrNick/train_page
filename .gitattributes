@@ -1,0 +1,4 @@
+knowledge/raw/** -text
+knowledge/texts/** -text
+*.sqlite binary
+*.pdf binary

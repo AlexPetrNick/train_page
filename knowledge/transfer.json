@@ -1,0 +1,14 @@
+{
+  "purpose_ru": "Перенос локальной базы знаний и правил проекта на другой компьютер через GitHub",
+  "repository": "https://github.com/AlexPetrNick/train_page",
+  "ready_without_downloads": ["modules/exercises.json", "modules/foods.json", "modules/science.json", "fitness.sqlite"],
+  "quick_check": "python3 knowledge/query.py rules progress_reps_or_load --limit 1",
+  "restore_local_source_and_rebuild": "python3 knowledge/restore.py",
+  "excluded": [
+    {"path": "raw/PMC4278349.xml", "reason_ru": "NCBI указывает author_manuscript: разрешение на text mining / fair use, без открытой лицензии на полную перепубликацию. Восстанавливается локально из исходного API."},
+    {"path": "texts/PMC4278349.txt", "reason_ru": "Извлечённый полный текст той же статьи; восстанавливается локально."},
+    {"path": "__pycache__/", "reason_ru": "Служебный кеш Python, не нужен для переноса."}
+  ],
+  "scope_ru": "Файлы knowledge/ и AGENTS.md. История чата Codex, авторизация сервисов и локальные скриншоты не входят в этот перенос.",
+  "licensing_ru": "Права на исходные данные сохраняются за их авторами. Справочник упражнений free-exercise-db — Unlicense; Open-food-calories — MIT. Записи wger сохраняют авторов и индивидуальные лицензии, включая CC BY-SA. Открытые статьи сохраняют сведения о лицензиях в XML и modules/science.json; извлечённые тексты технически преобразованы из XML/HTML/PDF. Остальные таблицы продуктов являются сторонними справочниками, не лабораторной проверкой продуктов пользователя. Для оригиналов сверяться с sources.json, лицензиями и исходными URL."
+}

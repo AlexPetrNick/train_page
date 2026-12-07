@@ -1,0 +1,18 @@
+{
+  "recorded_on": "2026-12-07",
+  "planned_start": "2027-01-09",
+  "start_date_source": "Последнее уточнение пользователя: давай с 9 января",
+  "equipment": {"name": "kettlebell", "weight_kg": 16, "quantity": 1, "status": "expected_not_yet_confirmed_available"},
+  "status": "monthly_schedule_published_equipment_still_expected",
+  "published_program": "data.json:programs.equipment2027",
+  "published_start": "2027-01-09",
+  "published_end": "2027-02-08",
+  "selection_basis": "Существующий локальный справочник упражнений. Новые видеоссылки используются только для наглядной демонстрации выбранных движений.",
+  "candidate_exercises": [
+    {"exercise_id": "free:Goblet_Squat", "name_ru": "Гоблет-присед", "video_url": "https://www.youtube.com/watch?v=2iIKil6wK1E", "video_title": "Grab the Goblet Squat by the Horns | StrongFirst"},
+    {"exercise_id": "wger:1003", "name_ru": "Становая тяга с одной гирей", "video_url": "https://www.youtube.com/watch?v=9eVB3V3YFcg", "video_title": "How to Do a Kettlebell Deadlift (Perfect Form for Beginners)"},
+    {"exercise_id": "free:One-Arm_Kettlebell_Row", "name_ru": "Тяга гири одной рукой", "video_url": "https://www.youtube.com/watch?v=21pQ0lN-LiI", "video_title": "One Arm Row Tutorial | Kettlebell (with and without bench)"}
+  ],
+  "verification": "Видеоссылки и названия найдены в веб-поиске. Содержимое роликов визуально не просмотрено; не выдавать за индивидуальную проверку техники пользователя.",
+  "programming_note": "Подходящий объём и переносимость 16 кг ещё не проверены. Учитывать текущие ежедневные отжимания; гиря заменяет часть силового объёма, а не автоматически добавляет весь объём сверху."
+}

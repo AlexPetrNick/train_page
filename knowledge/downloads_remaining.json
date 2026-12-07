@@ -1,0 +1,101 @@
+[
+  {
+    "file": "raw/PMC9528903.xml",
+    "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC9528903/unicode",
+    "final_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC9528903/unicode",
+    "content_type": "text/xml",
+    "status": "downloaded",
+    "bytes": 102813,
+    "sha256": "0d3a9e8c36d98478b0563a855cf51ad4ed8e6a05b4548dfd5589d4fa0aa5eed4"
+  },
+  {
+    "file": "raw/wger_exercises_1.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 1102290,
+    "sha256": "fd30459da3edab9fb03c7eaa13f16e72675574ad9172cc6a3119d0bd0573aa34"
+  },
+  {
+    "file": "raw/wger_exercises_2.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=100",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=100",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 883902,
+    "sha256": "9b9e558fad9236aac323b503e62e396b021b07a7443d44baed9b2773aec8407e"
+  },
+  {
+    "file": "raw/wger_exercises_3.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=200",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=200",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 1080029,
+    "sha256": "4693d0067d669dab5d0ea8932935fbfdf40053d06662d31b61588475cf22ce93"
+  },
+  {
+    "file": "raw/wger_exercises_4.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=300",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=300",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 720395,
+    "sha256": "616dc1a753920a57868b0aa747f12587a7b74a8afca92697cbbd3d474d0a57cc"
+  },
+  {
+    "file": "raw/wger_exercises_5.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=400",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=400",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 671979,
+    "sha256": "7cf1bf0f4e862ddf75112a79b0744fd1e1d82eee01594d5b8e27ab542e24ec3e"
+  },
+  {
+    "file": "raw/wger_exercises_6.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=500",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=500",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 694811,
+    "sha256": "af5eb6ed1ff6766a8982008bd97f07c390a621c4ebd6cd25380db527ea398910"
+  },
+  {
+    "file": "raw/wger_exercises_7.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=600",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=600",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 734369,
+    "sha256": "e8eabdfd3b4d350d99b4d34d129ca3dfa1417bddf95f4e54d14ea34dce7300ca"
+  },
+  {
+    "file": "raw/wger_exercises_8.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=700",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=700",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 583593,
+    "sha256": "c0e4b7aa30cb1d7ca8408241f6d15afadb6f5540c58261a33d29e8969eea4122"
+  },
+  {
+    "file": "raw/wger_exercises_9.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=800",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=800",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 388512,
+    "sha256": "084a71e544da61731408c4ef477d8083b8b94f4328ead629681fb096f00262f7"
+  },
+  {
+    "file": "raw/wger_exercises_10.json",
+    "url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=900",
+    "final_url": "https://wger.de/api/v2/exerciseinfo/?language=5&limit=100&offset=900",
+    "content_type": "application/json",
+    "status": "downloaded",
+    "bytes": 222948,
+    "sha256": "ef182506b632871d6f35a3cdea1f16c565dd3cae7826c8a0e1e3dde325e5c221"
+  }
+]

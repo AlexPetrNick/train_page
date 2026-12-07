@@ -1,0 +1,18 @@
+{
+  "published_on": "2026-12-07",
+  "repository": "AlexPetrNick/train_page",
+  "period": ["2027-01-09", "2027-02-08"],
+  "site": "https://alexpetrnick.github.io/train_page/?date=2027-01-09",
+  "data_commit": "5ef685e4cef91e7907307d02a5fdf3daad489af1",
+  "page_commit": "8f9a19742034620a28654239dcf7dd14fc957001",
+  "deployment_run": "https://github.com/AlexPetrNick/train_page/actions/runs/47745236414",
+  "deployment_status": "completed",
+  "deployment_conclusion": "success",
+  "validation": {
+    "github_readback": "Both published files exactly match prepared contents",
+    "activity_history": "All 33 activity records unchanged",
+    "runtime": "Main page script tested in an in-memory DOM for all 31 dates, videos, date navigation, daily pushup storage, cycle boundaries and December records",
+    "video_metadata": "28 direct program video references plus reused bodyweight and alternative links checked via YouTube oEmbed; inaccessible morning video replaced",
+    "visual_browser_review": false
+  }
+}

@@ -1,1 +1,7 @@
 .DS_Store
+
+__pycache__/
+*.py[cod]
+.codex-attachments/
+knowledge/raw/PMC4278349.xml
+knowledge/texts/PMC4278349.txt
