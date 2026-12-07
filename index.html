@@ -105,6 +105,14 @@ main .wrap { padding-block: 20px 48px; display: grid; gap: 18px }
 .note { font-size: 13px; color: var(--muted) }
 @media (max-width: 460px) { .log { grid-template-columns: 1fr 1fr } }
 .daynav { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.plan-nav { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px; font-size:13px; color:var(--muted) }
+.plan-nav input, .plan-nav button { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); max-width:100% }
+.plan-nav button { cursor:pointer; color:var(--accent); font-weight:700 }
+.month-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:8px; margin-top:12px }
+.month-list a { padding:9px 10px; border:1px solid var(--line); border-radius:8px; color:var(--ink); text-decoration:none; font-size:13px }
+.month-list a[aria-current="date"] { border-color:var(--accent); background:var(--accent-soft); font-weight:700 }
+.exercise-alternative { margin-top:8px; font-size:13px }
+.exercise-alternative .ex { margin-top:10px }
 .arrow { font: inherit; font-size: 22px; font-weight: 700; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: grid; place-items: center; flex: none }
 .arrow:hover { border-color: var(--accent); color: var(--accent) }
 .arrow:focus-visible, .tolink:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px }
@@ -174,6 +182,10 @@ main .wrap { padding-bottom: 110px }
       <div class="dl"><b id="dayLabel">Сегодня</b><button class="tolink" id="backToday" type="button" hidden>к сегодня</button></div>
       <button class="arrow" id="nextDay" type="button" aria-label="Следующий день">→</button>
     </nav>
+    <div class="plan-nav">
+      <label for="pickDate">Дата <input id="pickDate" type="date"></label>
+      <button id="equipmentPlan" type="button" hidden>Гиря + ленты · 9 января — 8 февраля</button>
+    </div>
     <section class="today">
       <span class="chip" id="cycleChip">Цикл 1</span>
       <h1 id="title">План на сегодня</h1>
@@ -342,10 +354,19 @@ main .wrap { padding-bottom: 110px }
   const realToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const realKey = key(realToday);
   let cur = new Date(realToday);   // выбранный день
+  function parseDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) return null;
+    const [y, m, d] = value.split("-").map(Number);
+    const date = new Date(y, m - 1, d);
+    return key(date) === value ? date : null;
+  }
+  const requestedDate = parseDate(new URLSearchParams(location.search).get("date"));
+  if (requestedDate) cur = requestedDate;
   let curKey, dayIdx, week, inCycle, session, weekKeys;
 
   let days = {};     // date -> data
   let db = null;
+  const equipmentProgram = () => db && db.programs && db.programs.equipment2027;
 
   const el = (tag, attrs, ...kids) => {
     const e = document.createElement(tag);
@@ -356,7 +377,7 @@ main .wrap { padding-bottom: 110px }
   const vbtn = (id, label) => el("a", { class: "vbtn", href: YT(id), "data-yt": id, text: label || "Смотреть видео" });
   const vlink = (id, t) => el("a", { class: "vlink", href: YT(id), "data-yt": id, text: t });
   function warmupCard(type, date) {
-    const selected = warmupForDate(date);
+    const selected = (session && session.equipmentCycle && WARMUPS.find(w => w.id === session.warmupId)) || warmupForDate(date);
     return block("warmup", "Разминка перед " + type + " · 4–5 минут", selected.name + " · " + selected.duration, [
       vbtn(selected.id, "Включить разминку"),
       el("details", {}, el("summary", { text: "Выбрать другую разминку · 9 видео" }),
@@ -390,12 +411,21 @@ main .wrap { padding-bottom: 110px }
       el("div", { class: "bhead" }, cb, el("div", { class: "grow" }, el("h2", { text: title }), meta ? el("div", { class: "meta", text: meta }) : null, el("div", { class: "fact", id: "f-" + id, hidden: "" }))),
       body);
   }
-  function exRow(k, reps, nameOverride) {
+  function exRow(k, reps, nameOverride, alternatives = true) {
     const x = EX[k];
     const pic = x.gif ? el("img", { src: x.gif, alt: x.n, loading: "lazy" }) : el("div", { class: "nogif", text: "Гифки нет, смотри видео" });
+    let alternative = null;
+    if (alternatives && session && session.equipmentCycle && x.fallback && x.gear !== "bodyweight") {
+      const [fallback, fallbackReps] = x.fallback;
+      const choices = [exRow(fallback, fallbackReps, null, false)];
+      const next = EX[fallback] && EX[fallback].fallback;
+      if (next && EX[fallback].gear !== "bodyweight") choices.push(exRow(next[0], next[1], null, false));
+      alternative = el("details", { class: "exercise-alternative" }, el("summary", { text: "Замена, если нет инвентаря или вес пока тяжёлый" }), choices);
+    }
     return el("div", { class: "ex" }, pic, el("div", {},
-      el("h3", { text: nameOverride || x.n }), el("div", { class: "reps", text: reps }), el("div", { class: "tip", text: x.tip }),
-      vlink(x.v, "Видео")));
+      el("h3", { text: nameOverride || x.n }), el("div", { class: "reps", text: reps }),
+      session && session.equipmentCycle ? null : el("div", { class: "tip", text: x.tip }),
+      vlink(x.v, "Видео"), alternative));
   }
 
   const blocks = document.getElementById("blocks");
@@ -454,7 +484,9 @@ main .wrap { padding-bottom: 110px }
       "2026-11-28": { ...STRENGTH_C, shoulderCare: true },
       "2026-11-29": { kind: "R", shoulderCare: true }
     };
-    session = DEC_PLAN[curKey] || revisedWeek[curKey] || session;
+    const program = equipmentProgram();
+    session = (program && program.sessions[curKey]) || DEC_PLAN[curKey] || revisedWeek[curKey] || session;
+    if (session && session.equipmentCycle) week = session.cycleWeek - 1;
     inCycle = !!session;
     const mon = new Date(cur); mon.setDate(cur.getDate() - ((cur.getDay() + 6) % 7));
     weekKeys = Array.from({ length: 7 }, (_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return key(d); });
@@ -464,17 +496,34 @@ main .wrap { padding-bottom: 110px }
     const diff = Math.round((cur - realToday) / 864e5);
     dayLabel.textContent = diff === 0 ? "Сегодня" : diff === -1 ? "Вчера" : diff === 1 ? "Завтра" : cur.getDate() + " " + MON[cur.getMonth()];
     backToday.hidden = diff === 0;
+    document.getElementById("pickDate").value = curKey;
 
     tasks = []; blocks.textContent = ""; chip.className = "chip";
     const dateStr = DOW[cur.getDay()] + ", " + cur.getDate() + " " + MON[cur.getMonth()];
-    sub.textContent = dateStr[0].toUpperCase() + dateStr.slice(1) + (session && session.december ? " · план 1–13 декабря" : inCycle ? " · неделя " + (week + 1) + " из 4" : "");
+    sub.textContent = dateStr[0].toUpperCase() + dateStr.slice(1) + (session && session.equipmentCycle ? " · гиря + ленты · " + (session.cycleWeek <= 4 ? "неделя " + session.cycleWeek + " из 4" : "итоги месяца") : session && session.december ? " · план 1–13 декабря" : inCycle ? " · неделя " + (week + 1) + " из 4" : "");
 
-    const m = MORNING[cur.getDay()];
-    blocks.append(block("morning", "Утренняя зарядка", m[1] + " · Ivan Krasavin", [
+    const selectedMorning = session && session.equipmentCycle && program.morning[session.morningIndex];
+    const m = selectedMorning ? [selectedMorning.id, selectedMorning.name] : MORNING[cur.getDay()];
+    blocks.append(block("morning", "Утренняя зарядка", m[1] + (selectedMorning ? "" : " · Ivan Krasavin"), [
       vbtn(m[0], "Включить зарядку"),
-      el("div", { class: "links" }, MORE.map(([id, t]) => vlink(id, t))),
+      el("div", { class: "links" }, selectedMorning ? program.morning.map(x => vlink(x.id, x.name)) : MORE.map(([id, t]) => vlink(id, t))),
       session && session.shoulderCare ? el("p", { class: "note", text: "Зарядку сохраняем каждый день. Длительность удержаний регулируй сам; движения, вызывающие боль в плечах, пропускай." }) : null
     ]));
+
+    if (session && session.equipmentCycle) {
+      const rows = Object.entries(program.sessions).map(([date, item]) => {
+        const label = item.kind === "S" ? "Силовая " + item.template : item.kind === "K" ? (item.easy ? "Спокойное кардио" : "Интервальное кардио") : "Восстановление";
+        return el("a", { href: "?date=" + date, "data-plan-date": date, ...(date === curKey ? { "aria-current": "date" } : {}), text: date.slice(8) + "." + date.slice(5, 7) + " · " + label });
+      });
+      blocks.append(el("section", { class: "block" },
+        el("h2", { text: "Месяц с гирей и лентами" }),
+        el("p", { class: "note", text: program.summary }),
+        el("p", { class: "note", text: "Одна гиря 16 кг, длинные ленты лёгкого и среднего сопротивления, устойчивая табуретка. Внешние крепления не нужны. В новых упражнениях можно открыть замену. Объём и сложность регулируешь сам." }),
+        el("details", {}, el("summary", { text: "Открыть расписание · 9 января — 8 февраля" }), el("div", { class: "month-list" }, rows)),
+        el("details", {}, el("summary", { text: "На чём основан план" }),
+          el("p", { class: "note", text: "Упражнения — из собранного справочника; видео показывают движение. Подходы, отдых и расписание — тренерская адаптация к твоему опыту и инвентарю. Прогрессия условная: прибавляем после уверенного выполнения, а не автоматически по календарю." }),
+          el("div", { class: "links" }, program.sources.map(x => el("a", { class:"vlink", href:x.url, target:"_blank", rel:"noopener", text:x.id === "progress_reps_or_load" ? "Исследование: прогрессия повторениями или весом" : "Обзор параметров нагрузки" }))))));
+    }
 
     if (!inCycle) {
       title.textContent = dayIdx < 0 ? "Цикл ещё не начался" : "Текущий план завершён";
@@ -483,29 +532,34 @@ main .wrap { padding-bottom: 110px }
     } else if (session.kind === "A" || session.kind === "B" || session.kind === "S") {
       title.textContent = "Силовая " + (session.label || session.kind) + (session.light ? ", разгрузка" : "");
       chip.textContent = "Силовая"; chip.className = "chip hot";
-      const meta = session.december ? "Основная часть около 35–50 мин. Отдых 60–120 сек, оставляй 1–3 повтора в запасе. Объём сокращай сам по ощущениям." : (session.light ? "По 2–3 подхода, с запасом 3 повтора. " : "") + "Разминка 8–10 мин, отдых между подходами 60–90 сек, в конце 5 мин растяжки.";
+      const meta = session.equipmentCycle ? "Всё занятие ориентировочно 45–65 мин. Отдых в основных упражнениях 90–120 сек, в остальных 60–90 сек. Оставляй 2–3 повтора в запасе. Сначала все подходы одного упражнения, затем следующее." : session.december ? "Основная часть около 35–50 мин. Отдых 60–120 сек, оставляй 1–3 повтора в запасе. Объём сокращай сам по ощущениям." : (session.light ? "По 2–3 подхода, с запасом 3 повтора. " : "") + "Разминка 8–10 мин, отдых между подходами 60–90 сек, в конце 5 мин растяжки.";
       blocks.append(warmupCard("силовой", cur));
       blocks.append(block("workout", "Силовая " + (session.label || session.kind), meta, session.list.map(([k, r, nm]) => exRow(k, r, nm))));
+      if (session.equipmentCycle) blocks.append(el("p", { class:"note", text: session.focus + " " + session.phaseNote }));
       if (session.shoulderCare)
         blocks.append(el("p", { class: "note", text: "Полный список сохранён. Сам выбирай, что сократить или пропустить. При боли в плечах останови вызывающее её упражнение." }));
       if (session.progress)
         blocks.append(el("p", { class: "note", text: "Если прошлый раз все подходы получились уверенно и без боли — добавь 1 повтор в подходе или 5 секунд в удержании. Иначе повтори прежний объём; всё одновременно не увеличивай." }));
-      const stretch = STRETCH[session.stretch] || STRETCH.full;
+      const stretchOptions = session.equipmentCycle ? program.stretches : STRETCH;
+      const stretch = stretchOptions[session.stretch] || stretchOptions.full;
       blocks.append(block("cooldown", "Растяжка после силовой · 5 минут", stretch[1], [
         vbtn(stretch[0], "Включить растяжку · 5 мин"),
-        el("div", { class: "links" }, Object.values(STRETCH).map(([id, name]) => vlink(id, name))),
+        el("div", { class: "links" }, Object.values(stretchOptions).map(([id, name]) => vlink(id, name))),
         el("a", { class: "vlink", href: YT(stretch[0]), target: "_blank", rel: "noopener", text: "Открыть на YouTube" }),
         el("p", { class: "note", text: "Комфортное натяжение без боли. Можно выбрать другой вариант растяжки." })
       ]));
     } else if (session.kind === "K") {
-      title.textContent = session.easy ? "Спокойное кардио · 20–25 минут" : "Кардио · около 30 минут";
+      const cardioMinutes = session.equipmentCycle ? session.minutes : (session.easy ? 20 : 20);
+      title.textContent = session.equipmentCycle ? (session.easy ? "Спокойное кардио" : "Интервальное кардио") + " · " + cardioMinutes + " минут + разминка и заминка" : session.easy ? "Спокойное кардио · 20–25 минут" : "Кардио · около 30 минут";
       chip.textContent = "Кардио";
       blocks.append(warmupCard("кардио", cur));
-      blocks.append(block("workout", session.easy ? "Спокойное кардио · 15–20 минут после разминки" : "Кардио · 20 раундов", session.easy ? "Комфортный шаг на месте или прогулка. Темп позволяет говорить полными предложениями." : "30 сек работа / 30 сек спокойный шаг: 20 раундов = 20 минут. С разминкой и заминкой около 30 минут. Скакалка и высокое поднимание бедра примерно 50/50; при усталости — только шаг.", [
+      const cardioMeta = session.equipmentCycle ? (session.easy ? "25 минут комфортной ходьбы на месте или прогулки; можешь говорить полными предложениями." : "30 сек работа / 30 сек спокойный шаг: " + cardioMinutes + " раундов = " + cardioMinutes + " минут. Скакалка и высокие колени примерно 50/50; шагом можно заменить любой раунд. При сохраняющейся усталости повтори 20 раундов вместо прибавления.") : session.easy ? "Комфортный шаг на месте или прогулка. Темп позволяет говорить полными предложениями." : "30 сек работа / 30 сек спокойный шаг: 20 раундов = 20 минут. С разминкой и заминкой около 30 минут. Скакалка и высокое поднимание бедра примерно 50/50; при усталости — только шаг.";
+      blocks.append(block("workout", session.equipmentCycle ? (session.easy ? "Спокойное кардио" : "Кардио с интервалами") + " · " + cardioMinutes + " минут" : session.easy ? "Спокойное кардио · 15–20 минут после разминки" : "Кардио · 20 раундов", cardioMeta, [
         el("div", { class: "links" }, vlink("qct-gB6bukE", "Скакалка"), vlink("Y1khBnXE83Q", "Шаг / высокое поднимание бедра")),
         el("p", { class: "note", text: "Не нужно компенсировать дождь или недобранные шаги увеличением длительности." })
       ]));
-      blocks.append(block("cooldown", "Заминка · до 5 минут", "Спокойное завершение без боли", [vbtn(STRETCH.full[0], "Включить заминку")]));
+      const cardioStretch = session.equipmentCycle ? program.stretches[session.stretch] : STRETCH.full;
+      blocks.append(block("cooldown", "Заминка · до 5 минут", cardioStretch[1], [vbtn(cardioStretch[0], "Включить заминку")]));
     } else if (session.kind === "C" && session.recovery) {
       title.textContent = "Лёгкое кардио · 15–20 минут";
       chip.textContent = "Восстановление";
@@ -533,10 +587,15 @@ main .wrap { padding-bottom: 110px }
       if (session.text) blocks.append(block("workout", "Замер в конце цикла", session.text));
     }
 
-    if (inCycle && session.kind !== "A" && session.kind !== "B" && session.kind !== "S")
+    if (session && session.equipmentCycle) {
+      blocks.append(block("pushups", "Отжимания · дневной суммарный объём до 100", program.coachingParameters.pushups, pushCounter()));
+      if (session.review) blocks.append(el("section", { class:"block" }, el("h2", { text:"Итоги месяца" }), el("p", { class:"note", text:session.review })));
+    }
+
+    if (inCycle && !session.equipmentCycle && session.kind !== "A" && session.kind !== "B" && session.kind !== "S")
       blocks.append(block("pushups", session.shoulderCare ? "Отжимания · необязательно" : "100 отжиманий", session.shoulderCare ? "Счётчик сохранён. Не добирай повторы через боль или выраженную усталость; учитывай нагрузку силовых и зарядки." : "Подходами по 10–15, максимум 20. С правильной техникой.", pushCounter(!!session.shoulderCare)));
 
-    if (inCycle && session.kind !== "A" && session.kind !== "B" && session.kind !== "S" && !session.recovery && !session.shoulderCare)
+    if (inCycle && !session.equipmentCycle && session.kind !== "A" && session.kind !== "B" && session.kind !== "S" && !session.recovery && !session.shoulderCare)
       blocks.append(block("shoulders", "Плечи, 5 мин", "Укрепляем выносливость плеч. Плечи всё время опущены от ушей, жжение нормально, острая боль или онемение — стоп.", [
         el("div", { class: "links" },
           vlink("mCLSJhDh-Sc", "Ангел у стены 2 × 10"),
@@ -544,7 +603,8 @@ main .wrap { padding-bottom: 110px }
           vlink("hVCdqpxhAMU", "Y-T-W стоя 2 круга по 8"),
           vlink("ZD0Rxjq6muA", "Лопаточные отжимания 2 × 10"))]));
 
-    blocks.append(block("steps", session && session.shoulderCare ? "Комфортная ходьба" : "8–10 тыс. шагов", session && session.shoulderCare ? "Без обязательного минимума и добивания колец. Пришли скрин для учёта активности." : "Часы считают сами. Вечером пришли скрин, и шапка обновится."));
+    const comfortableWalk = session && (session.shoulderCare || session.equipmentCycle);
+    blocks.append(block("steps", comfortableWalk ? "Комфортная ходьба" : "8–10 тыс. шагов", comfortableWalk ? "Без обязательного минимума и добивания колец. Пришли скрин для учёта активности." : "Часы считают сами. Вечером пришли скрин, и шапка обновится."));
 
     if (!(session && session.shoulderCare)) blocks.append(block("hourly", "Разминка раз в час", "Часы вибрируют через 50 мин без движения. Встаёшь и делаешь:", [
       el("div", { class: "links" }, vlink("0jR4FxC2s6c", "Приседания × 15"), vlink("4ES8h7fn5yw", "Локоть к колену × 10 на сторону"), vlink("Y1khBnXE83Q", "Шаг на месте 30 сек")),
@@ -553,6 +613,9 @@ main .wrap { padding-bottom: 110px }
   }
 
   function go(delta) { cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + delta); renderDay(); }
+  document.getElementById("pickDate").addEventListener("change", e => { const date = parseDate(e.target.value); if (date) { cur = date; renderDay(); } });
+  document.getElementById("equipmentPlan").addEventListener("click", () => { const program = equipmentProgram(); if (program) { cur = parseDate(program.start); renderDay(); } });
+  document.addEventListener("click", e => { const link = e.target.closest && e.target.closest("[data-plan-date]"); if (link) { e.preventDefault(); const date = parseDate(link.dataset.planDate); if (date) { cur = date; renderDay(); } } });
   document.getElementById("prevDay").addEventListener("click", () => go(-1));
   document.getElementById("nextDay").addEventListener("click", () => go(1));
   backToday.addEventListener("click", () => { cur = new Date(realToday); renderDay(); });
@@ -637,7 +700,16 @@ main .wrap { padding-bottom: 110px }
   merge();
   fetch("data.json?t=" + Date.now(), { cache: "no-store" })
     .then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))
-    .then(j => { remote = j.days || {}; merge(); })
+    .then(j => {
+      db = j;
+      const program = equipmentProgram();
+      if (program) {
+        Object.assign(EX, program.exercises);
+        document.getElementById("equipmentPlan").hidden = false;
+      }
+      remote = j.days || {};
+      renderDay(); merge();
+    })
     .catch(e => { note.textContent = "Не удалось загрузить данные: " + e.message; });
 })();
 </script>
@@ -720,3 +792,4 @@ main .wrap { padding-bottom: 110px }
 </script>
 </body>
 </html>
+
