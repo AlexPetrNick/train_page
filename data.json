@@ -352,5 +352,1143 @@
     "programC": "Слишком много удержаний подряд; перемешать с упражнениями на повторы"
    }
   }
+ },
+ "programs": {
+  "equipment2027": {
+   "id": "equipment2027",
+   "title": "Гиря + ленты · месяц",
+   "start": "2027-01-09",
+   "end": "2027-02-08",
+   "equipment": {
+    "kettlebell": {
+     "quantity": 1,
+     "kg": 16,
+     "status": "expected"
+    },
+    "bands": {
+     "type": "long_closed_loops",
+     "levels": [
+      "light",
+      "medium"
+     ],
+     "status": "expected"
+    },
+    "support": "stable_stool",
+    "external_anchor_required": false
+   },
+   "summary": "3 силовые A/B/C + 2 кардио + 2 восстановления за 7 дней. Каждый день зарядка. Удержания перемешаны с повторениями.",
+   "coachingParameters": {
+    "evidence": "Тренерская адаптация, а не дословный протокол исследования",
+    "rir": "2–3",
+    "restCompoundSeconds": [
+     90,
+     120
+    ],
+    "restAccessorySeconds": [
+     60,
+     90
+    ],
+    "durationMinutes": [
+     45,
+     65
+    ],
+    "pushups": "До 100 за день суммарно, привычными подходами. Счётчик сохранён; учитывай жим ленты и пайк, не добирай через боль или выраженную усталость."
+   },
+   "progressionSourceIds": [
+    "progress_reps_or_load",
+    "progression_variables"
+   ],
+   "sources": [
+    {
+     "id": "progress_reps_or_load",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9528903/",
+     "scope": "Исследование нагрузки/повторений в упражнениях с отягощениями для ног; перенос на домашний план — тренерская адаптация."
+    },
+    {
+     "id": "progression_variables",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6616272/",
+     "scope": "Технический отчёт/мнение; не официальный стандарт ACSM."
+    }
+   ],
+   "equipmentNote": "Гиря и ленты пока ожидаются. Начинай этот вариант после их появления. Для каждого нового упражнения предусмотрена замена; Y-T-W временно не равноценная по сопротивлению замена тяге.",
+   "exercises": {
+    "kbGoblet": {
+     "n": "Гоблет-присед · гиря 16 кг",
+     "v": "2iIKil6wK1E",
+     "gif": null,
+     "tip": "",
+     "sourceId": "free:Goblet_Squat",
+     "gear": "kettlebell",
+     "fallback": [
+      "squat",
+      "3 × 15–20"
+     ]
+    },
+    "kbDeadlift": {
+     "n": "Становая тяга · одна гиря",
+     "v": "9eVB3V3YFcg",
+     "gif": null,
+     "tip": "",
+     "sourceId": "wger:1003",
+     "gear": "kettlebell",
+     "fallback": [
+      "bridge1",
+      "3 × 8–10 на ногу"
+     ]
+    },
+    "kbRow": {
+     "n": "Тяга гири одной рукой",
+     "v": "21pQ0lN-LiI",
+     "gif": null,
+     "tip": "",
+     "sourceId": "free:One-Arm_Kettlebell_Row",
+     "gear": "kettlebell",
+     "fallback": [
+      "ytw",
+      "3 круга по 8–10"
+     ]
+    },
+    "kbReverse": {
+     "n": "Обратные выпады · одна гиря",
+     "v": "yWyMpfvd7Vo",
+     "gif": null,
+     "tip": "",
+     "sourceId": "wger:1734",
+     "gear": "kettlebell",
+     "fallback": [
+      "rlunge",
+      "3 × 10–12 на ногу"
+     ]
+    },
+    "kbSumo": {
+     "n": "Становая тяга сумо · одна гиря",
+     "v": "FpeXq8U6KdA",
+     "gif": null,
+     "tip": "",
+     "sourceId": "wger:1612",
+     "gear": "kettlebell",
+     "fallback": [
+      "singlethrust",
+      "3 × 8–10 на ногу"
+     ]
+    },
+    "bandApart": {
+     "n": "Разведение ленты перед собой",
+     "v": "Jcn93rBhUps",
+     "gif": null,
+     "tip": "",
+     "sourceId": "free:Band_Pull_Apart",
+     "gear": "bands",
+     "fallback": [
+      "ytw",
+      "2 круга по 8–10"
+     ]
+    },
+    "bandPress": {
+     "n": "Жим ленты стоя",
+     "v": "9JW83TriIs8",
+     "gif": null,
+     "tip": "",
+     "sourceId": "free:Shoulder_Press_-_With_Bands",
+     "gear": "bands",
+     "fallback": [
+      "pike",
+      "2 × 6–10"
+     ]
+    },
+    "bandLateral": {
+     "n": "Подъём рук в стороны с лентой",
+     "v": "wjqppYuWqMI",
+     "gif": null,
+     "tip": "",
+     "sourceId": "free:Lateral_Raise_-_With_Bands",
+     "gear": "bands",
+     "fallback": [
+      "ytw",
+      "2 круга по 8–10"
+     ]
+    },
+    "bandRow": {
+     "n": "Тяга ленты сидя · без внешнего крепления",
+     "v": "Hsxv_JPf9LQ",
+     "gif": null,
+     "tip": "",
+     "sourceId": "wger:2635",
+     "gear": "bands",
+     "fallback": [
+      "kbRow",
+      "3 × 8–12 на руку"
+     ]
+    },
+    "jackknife": {
+     "n": "Складка · подъём корпуса и ног",
+     "v": "y_DkMlSAlMA",
+     "gif": null,
+     "tip": "",
+     "sourceId": "free:Jackknife_Sit-Up",
+     "gear": "bodyweight",
+     "fallback": [
+      "climber",
+      "3 × 12–16 на ногу"
+     ]
+    }
+   },
+   "morning": [
+    {
+     "id": "IYtubDQenJk",
+     "name": "Энергичная зарядка · 15 мин"
+    },
+    {
+     "id": "jTtBY4syEYs",
+     "name": "Зарядка · 10 мин"
+    },
+    {
+     "id": "qP3qobZJZQI",
+     "name": "Активная зарядка · 12 мин"
+    },
+    {
+     "id": "TkCQ0f8bd-g",
+     "name": "Зарядка · 10 мин, энергия"
+    },
+    {
+     "id": "x1glJKJOVIU",
+     "name": "Зарядка · ATLETIZM"
+    },
+    {
+     "id": "2W_utOaVQtw",
+     "name": "Иван Красавин · зарядка для спины · 14 мин"
+    },
+    {
+     "id": "C2TDRZW6ai4",
+     "name": "Павел Зенюк · зарядка стоя · 15 мин"
+    }
+   ],
+   "stretches": {
+    "legs": [
+     "RsNsIiNa6rY",
+     "Ноги · 5 минут"
+    ],
+    "upper": [
+     "0ZkuKwjyWtI",
+     "Верх тела · 5 минут"
+    ],
+    "full": [
+     "QF7pYMrGeCY",
+     "Всё тело · 5 минут"
+    ],
+    "peto": [
+     "HtJv4Gv5HTQ",
+     "Tom Peto · всё тело · 5 минут"
+    ]
+   },
+   "sessions": {
+    "2027-01-09": {
+     "equipmentCycle": true,
+     "cycleWeek": 1,
+     "morningIndex": 0,
+     "label": "A · присед, спина и корпус",
+     "list": [
+      [
+       "kbGoblet",
+       "2 × 8–12"
+      ],
+      [
+       "kbRow",
+       "2 × 8–12 на руку"
+      ],
+      [
+       "side",
+       "2 × 30–45 сек на сторону"
+      ],
+      [
+       "kbDeadlift",
+       "2 × 10–15"
+      ],
+      [
+       "bandApart",
+       "2 × 12–20"
+      ],
+      [
+       "jackknife",
+       "2 × 8–12"
+      ]
+     ],
+     "stretch": "legs",
+     "focus": "Присед и тяга на спину — основные упражнения для сравнения результатов.",
+     "kind": "S",
+     "template": "A",
+     "warmupId": "9eydA0oKJa0",
+     "phaseNote": "Первая проба: у новых движений по два рабочих подхода. Выбирай выполнимый объём; это знакомство с инвентарём, не проверка максимума."
+    },
+    "2027-01-10": {
+     "equipmentCycle": true,
+     "cycleWeek": 1,
+     "morningIndex": 1,
+     "kind": "K",
+     "easy": true,
+     "minutes": 25,
+     "warmupId": "Y8Vl5plOQDY",
+     "stretch": "peto"
+    },
+    "2027-01-11": {
+     "equipmentCycle": true,
+     "cycleWeek": 1,
+     "morningIndex": 2,
+     "label": "B · одна нога, ленты и плечи",
+     "list": [
+      [
+       "lunge",
+       "3 × 8–12 на ногу"
+      ],
+      [
+       "bandPress",
+       "2 × 10–15"
+      ],
+      [
+       "archhold",
+       "2 × 25–30 сек"
+      ],
+      [
+       "bridge1",
+       "3 × 8–10 на ногу"
+      ],
+      [
+       "bandRow",
+       "3 × 12–20"
+      ],
+      [
+       "climber",
+       "3 × 12–16 на ногу"
+      ]
+     ],
+     "stretch": "upper",
+     "focus": "Болгарские пока с весом тела. Мост — в твоём рабочем диапазоне 8–10, без требования сразу делать 15–20.",
+     "kind": "S",
+     "template": "B",
+     "warmupId": "Y8Vl5plOQDY",
+     "phaseNote": "Знакомство с инвентарём: начни с нижней границы повторений. Для новой ленты подбери сопротивление, с которым остаётся 2–3 повтора в запасе."
+    },
+    "2027-01-12": {
+     "equipmentCycle": true,
+     "cycleWeek": 1,
+     "morningIndex": 3,
+     "kind": "R",
+     "text": "Зарядка остаётся. День без основной тренировки; ходьба по желанию и самочувствию, без добивания колец."
+    },
+    "2027-01-13": {
+     "equipmentCycle": true,
+     "cycleWeek": 1,
+     "morningIndex": 4,
+     "label": "C · выпады, задняя цепь и плечи",
+     "list": [
+      [
+       "kbReverse",
+       "3 × 8–10 на ногу"
+      ],
+      [
+       "pike",
+       "2 × 6–10"
+      ],
+      [
+       "hollow",
+       "2 × 20–30 сек"
+      ],
+      [
+       "kbSumo",
+       "3 × 10–15"
+      ],
+      [
+       "bandLateral",
+       "2 × 12–20"
+      ],
+      [
+       "singlethrust",
+       "3 × 8–10 на ногу"
+      ]
+     ],
+     "stretch": "full",
+     "focus": "Разный характер нагрузки; удержание корпуса стоит между упражнениями на повторения.",
+     "kind": "S",
+     "template": "C",
+     "warmupId": "4AJhkNwU_38",
+     "phaseNote": "Знакомство с инвентарём: начни с нижней границы повторений. Для новой ленты подбери сопротивление, с которым остаётся 2–3 повтора в запасе."
+    },
+    "2027-01-14": {
+     "equipmentCycle": true,
+     "cycleWeek": 1,
+     "morningIndex": 5,
+     "kind": "K",
+     "easy": false,
+     "minutes": 20,
+     "warmupId": "_6-k5-w1bZw",
+     "stretch": "peto"
+    },
+    "2027-01-15": {
+     "equipmentCycle": true,
+     "cycleWeek": 1,
+     "morningIndex": 6,
+     "kind": "R",
+     "text": "Зарядка остаётся. День без основной тренировки; ходьба по желанию и самочувствию, без добивания колец."
+    },
+    "2027-01-16": {
+     "equipmentCycle": true,
+     "cycleWeek": 2,
+     "morningIndex": 0,
+     "label": "A · присед, спина и корпус",
+     "list": [
+      [
+       "kbGoblet",
+       "3 × 8–12"
+      ],
+      [
+       "kbRow",
+       "3 × 8–12 на руку"
+      ],
+      [
+       "side",
+       "2 × 30–45 сек на сторону"
+      ],
+      [
+       "kbDeadlift",
+       "3 × 10–15"
+      ],
+      [
+       "bandApart",
+       "2 × 12–20"
+      ],
+      [
+       "jackknife",
+       "3 × 8–12"
+      ]
+     ],
+     "stretch": "peto",
+     "focus": "Присед и тяга на спину — основные упражнения для сравнения результатов.",
+     "kind": "S",
+     "template": "A",
+     "warmupId": "_6-k5-w1bZw",
+     "phaseNote": "Повтори прежнее сопротивление. Если все подходы прошлого раза были уверенными, добавь по одному повторению в пределах диапазона; иначе сохрани результат."
+    },
+    "2027-01-17": {
+     "equipmentCycle": true,
+     "cycleWeek": 2,
+     "morningIndex": 1,
+     "kind": "K",
+     "easy": true,
+     "minutes": 25,
+     "warmupId": "iB0dJwAWdtQ",
+     "stretch": "full"
+    },
+    "2027-01-18": {
+     "equipmentCycle": true,
+     "cycleWeek": 2,
+     "morningIndex": 2,
+     "label": "B · одна нога, ленты и плечи",
+     "list": [
+      [
+       "lunge",
+       "3 × 8–12 на ногу"
+      ],
+      [
+       "bandPress",
+       "2 × 10–15"
+      ],
+      [
+       "archhold",
+       "2 × 25–30 сек"
+      ],
+      [
+       "bridge1",
+       "3 × 8–10 на ногу"
+      ],
+      [
+       "bandRow",
+       "3 × 12–20"
+      ],
+      [
+       "climber",
+       "3 × 12–16 на ногу"
+      ]
+     ],
+     "stretch": "legs",
+     "focus": "Болгарские пока с весом тела. Мост — в твоём рабочем диапазоне 8–10, без требования сразу делать 15–20.",
+     "kind": "S",
+     "template": "B",
+     "warmupId": "iB0dJwAWdtQ",
+     "phaseNote": "Повтори прежнее сопротивление. Если все подходы прошлого раза были уверенными, добавь по одному повторению в пределах диапазона; иначе сохрани результат."
+    },
+    "2027-01-19": {
+     "equipmentCycle": true,
+     "cycleWeek": 2,
+     "morningIndex": 3,
+     "kind": "R",
+     "text": "Зарядка остаётся. День без основной тренировки; ходьба по желанию и самочувствию, без добивания колец."
+    },
+    "2027-01-20": {
+     "equipmentCycle": true,
+     "cycleWeek": 2,
+     "morningIndex": 4,
+     "label": "C · выпады, задняя цепь и плечи",
+     "list": [
+      [
+       "kbReverse",
+       "3 × 8–10 на ногу"
+      ],
+      [
+       "pike",
+       "2 × 6–10"
+      ],
+      [
+       "hollow",
+       "2 × 20–30 сек"
+      ],
+      [
+       "kbSumo",
+       "3 × 10–15"
+      ],
+      [
+       "bandLateral",
+       "2 × 12–20"
+      ],
+      [
+       "singlethrust",
+       "3 × 8–10 на ногу"
+      ]
+     ],
+     "stretch": "upper",
+     "focus": "Разный характер нагрузки; удержание корпуса стоит между упражнениями на повторения.",
+     "kind": "S",
+     "template": "C",
+     "warmupId": "0UaaTVKpd2g",
+     "phaseNote": "Повтори прежнее сопротивление. Если все подходы прошлого раза были уверенными, добавь по одному повторению в пределах диапазона; иначе сохрани результат."
+    },
+    "2027-01-21": {
+     "equipmentCycle": true,
+     "cycleWeek": 2,
+     "morningIndex": 5,
+     "kind": "K",
+     "easy": false,
+     "minutes": 24,
+     "warmupId": "cmple9fw65w",
+     "stretch": "full"
+    },
+    "2027-01-22": {
+     "equipmentCycle": true,
+     "cycleWeek": 2,
+     "morningIndex": 6,
+     "kind": "R",
+     "text": "Зарядка остаётся. День без основной тренировки; ходьба по желанию и самочувствию, без добивания колец."
+    },
+    "2027-01-23": {
+     "equipmentCycle": true,
+     "cycleWeek": 3,
+     "morningIndex": 0,
+     "label": "A · присед, спина и корпус",
+     "list": [
+      [
+       "kbGoblet",
+       "3 × 8–12"
+      ],
+      [
+       "kbRow",
+       "3 × 8–12 на руку"
+      ],
+      [
+       "side",
+       "2 × 30–45 сек на сторону"
+      ],
+      [
+       "kbDeadlift",
+       "3 × 10–15"
+      ],
+      [
+       "bandApart",
+       "2 × 12–20"
+      ],
+      [
+       "jackknife",
+       "3 × 8–12"
+      ]
+     ],
+     "stretch": "full",
+     "focus": "Присед и тяга на спину — основные упражнения для сравнения результатов.",
+     "kind": "S",
+     "template": "A",
+     "warmupId": "cmple9fw65w",
+     "phaseNote": "Продолжай прибавлять повторы до верхней границы. Только после уверенного выполнения всех подходов можно выбрать более тугую ленту и вернуться к нижней границе. Гиря остаётся 16 кг."
+    },
+    "2027-01-24": {
+     "equipmentCycle": true,
+     "cycleWeek": 3,
+     "morningIndex": 1,
+     "kind": "K",
+     "easy": true,
+     "minutes": 25,
+     "warmupId": "9eydA0oKJa0",
+     "stretch": "peto"
+    },
+    "2027-01-25": {
+     "equipmentCycle": true,
+     "cycleWeek": 3,
+     "morningIndex": 2,
+     "label": "B · одна нога, ленты и плечи",
+     "list": [
+      [
+       "lunge",
+       "3 × 8–12 на ногу"
+      ],
+      [
+       "bandPress",
+       "2 × 10–15"
+      ],
+      [
+       "archhold",
+       "2 × 25–30 сек"
+      ],
+      [
+       "bridge1",
+       "3 × 8–10 на ногу"
+      ],
+      [
+       "bandRow",
+       "3 × 12–20"
+      ],
+      [
+       "climber",
+       "3 × 12–16 на ногу"
+      ]
+     ],
+     "stretch": "peto",
+     "focus": "Болгарские пока с весом тела. Мост — в твоём рабочем диапазоне 8–10, без требования сразу делать 15–20.",
+     "kind": "S",
+     "template": "B",
+     "warmupId": "9eydA0oKJa0",
+     "phaseNote": "Продолжай прибавлять повторы до верхней границы. Только после уверенного выполнения всех подходов можно выбрать более тугую ленту и вернуться к нижней границе. Гиря остаётся 16 кг."
+    },
+    "2027-01-26": {
+     "equipmentCycle": true,
+     "cycleWeek": 3,
+     "morningIndex": 3,
+     "kind": "R",
+     "text": "Зарядка остаётся. День без основной тренировки; ходьба по желанию и самочувствию, без добивания колец."
+    },
+    "2027-01-27": {
+     "equipmentCycle": true,
+     "cycleWeek": 3,
+     "morningIndex": 4,
+     "label": "C · выпады, задняя цепь и плечи",
+     "list": [
+      [
+       "kbReverse",
+       "3 × 8–10 на ногу"
+      ],
+      [
+       "pike",
+       "2 × 6–10"
+      ],
+      [
+       "hollow",
+       "2 × 20–30 сек"
+      ],
+      [
+       "kbSumo",
+       "3 × 10–15"
+      ],
+      [
+       "bandLateral",
+       "2 × 12–20"
+      ],
+      [
+       "singlethrust",
+       "3 × 8–10 на ногу"
+      ]
+     ],
+     "stretch": "legs",
+     "focus": "Разный характер нагрузки; удержание корпуса стоит между упражнениями на повторения.",
+     "kind": "S",
+     "template": "C",
+     "warmupId": "Y8Vl5plOQDY",
+     "phaseNote": "Продолжай прибавлять повторы до верхней границы. Только после уверенного выполнения всех подходов можно выбрать более тугую ленту и вернуться к нижней границе. Гиря остаётся 16 кг."
+    },
+    "2027-01-28": {
+     "equipmentCycle": true,
+     "cycleWeek": 3,
+     "morningIndex": 5,
+     "kind": "K",
+     "easy": false,
+     "minutes": 24,
+     "warmupId": "4AJhkNwU_38",
+     "stretch": "peto"
+    },
+    "2027-01-29": {
+     "equipmentCycle": true,
+     "cycleWeek": 3,
+     "morningIndex": 6,
+     "kind": "R",
+     "text": "Зарядка остаётся. День без основной тренировки; ходьба по желанию и самочувствию, без добивания колец."
+    },
+    "2027-01-30": {
+     "equipmentCycle": true,
+     "cycleWeek": 4,
+     "morningIndex": 0,
+     "label": "A · присед, спина и корпус",
+     "list": [
+      [
+       "kbGoblet",
+       "3 × 8–12"
+      ],
+      [
+       "kbRow",
+       "3 × 8–12 на руку"
+      ],
+      [
+       "side",
+       "2 × 30–45 сек на сторону"
+      ],
+      [
+       "kbDeadlift",
+       "3 × 10–15"
+      ],
+      [
+       "bandApart",
+       "2 × 12–20"
+      ],
+      [
+       "jackknife",
+       "3 × 8–12"
+      ]
+     ],
+     "stretch": "upper",
+     "focus": "Присед и тяга на спину — основные упражнения для сравнения результатов.",
+     "kind": "S",
+     "template": "A",
+     "warmupId": "4AJhkNwU_38",
+     "phaseNote": "Закрепи лучший контролируемый результат. Рост повторений не обязателен. Если накопилась усталость, убери один подход; не пытайся одновременно увеличить всё."
+    },
+    "2027-01-31": {
+     "equipmentCycle": true,
+     "cycleWeek": 4,
+     "morningIndex": 1,
+     "kind": "K",
+     "easy": true,
+     "minutes": 25,
+     "warmupId": "_6-k5-w1bZw",
+     "stretch": "full"
+    },
+    "2027-02-01": {
+     "equipmentCycle": true,
+     "cycleWeek": 4,
+     "morningIndex": 2,
+     "label": "B · одна нога, ленты и плечи",
+     "list": [
+      [
+       "lunge",
+       "3 × 8–12 на ногу"
+      ],
+      [
+       "bandPress",
+       "2 × 10–15"
+      ],
+      [
+       "archhold",
+       "2 × 25–30 сек"
+      ],
+      [
+       "bridge1",
+       "3 × 8–10 на ногу"
+      ],
+      [
+       "bandRow",
+       "3 × 12–20"
+      ],
+      [
+       "climber",
+       "3 × 12–16 на ногу"
+      ]
+     ],
+     "stretch": "full",
+     "focus": "Болгарские пока с весом тела. Мост — в твоём рабочем диапазоне 8–10, без требования сразу делать 15–20.",
+     "kind": "S",
+     "template": "B",
+     "warmupId": "_6-k5-w1bZw",
+     "phaseNote": "Закрепи лучший контролируемый результат. Рост повторений не обязателен. Если накопилась усталость, убери один подход; не пытайся одновременно увеличить всё."
+    },
+    "2027-02-02": {
+     "equipmentCycle": true,
+     "cycleWeek": 4,
+     "morningIndex": 3,
+     "kind": "R",
+     "text": "Зарядка остаётся. День без основной тренировки; ходьба по желанию и самочувствию, без добивания колец."
+    },
+    "2027-02-03": {
+     "equipmentCycle": true,
+     "cycleWeek": 4,
+     "morningIndex": 4,
+     "label": "C · выпады, задняя цепь и плечи",
+     "list": [
+      [
+       "kbReverse",
+       "3 × 8–10 на ногу"
+      ],
+      [
+       "pike",
+       "2 × 6–10"
+      ],
+      [
+       "hollow",
+       "2 × 20–30 сек"
+      ],
+      [
+       "kbSumo",
+       "3 × 10–15"
+      ],
+      [
+       "bandLateral",
+       "2 × 12–20"
+      ],
+      [
+       "singlethrust",
+       "3 × 8–10 на ногу"
+      ]
+     ],
+     "stretch": "peto",
+     "focus": "Разный характер нагрузки; удержание корпуса стоит между упражнениями на повторения.",
+     "kind": "S",
+     "template": "C",
+     "warmupId": "iB0dJwAWdtQ",
+     "phaseNote": "Закрепи лучший контролируемый результат. Рост повторений не обязателен. Если накопилась усталость, убери один подход; не пытайся одновременно увеличить всё."
+    },
+    "2027-02-04": {
+     "equipmentCycle": true,
+     "cycleWeek": 4,
+     "morningIndex": 5,
+     "kind": "K",
+     "easy": false,
+     "minutes": 24,
+     "warmupId": "0UaaTVKpd2g",
+     "stretch": "full"
+    },
+    "2027-02-05": {
+     "equipmentCycle": true,
+     "cycleWeek": 4,
+     "morningIndex": 6,
+     "kind": "R",
+     "text": "Зарядка остаётся. День без основной тренировки; ходьба по желанию и самочувствию, без добивания колец."
+    },
+    "2027-02-06": {
+     "equipmentCycle": true,
+     "cycleWeek": 5,
+     "morningIndex": 0,
+     "label": "A · присед, спина и корпус",
+     "list": [
+      [
+       "kbGoblet",
+       "3 × 8–12"
+      ],
+      [
+       "kbRow",
+       "3 × 8–12 на руку"
+      ],
+      [
+       "side",
+       "2 × 30–45 сек на сторону"
+      ],
+      [
+       "kbDeadlift",
+       "3 × 10–15"
+      ],
+      [
+       "bandApart",
+       "2 × 12–20"
+      ],
+      [
+       "jackknife",
+       "3 × 8–12"
+      ]
+     ],
+     "stretch": "legs",
+     "focus": "Присед и тяга на спину — основные упражнения для сравнения результатов.",
+     "kind": "S",
+     "template": "A",
+     "warmupId": "0UaaTVKpd2g",
+     "phaseNote": "Сравни с первым выполнением этого комплекса: повторы, выбранная лента и запас сил. Без максимальных тестов и обязательного прибавления."
+    },
+    "2027-02-07": {
+     "equipmentCycle": true,
+     "cycleWeek": 5,
+     "morningIndex": 1,
+     "kind": "K",
+     "easy": true,
+     "minutes": 25,
+     "warmupId": "cmple9fw65w",
+     "stretch": "peto"
+    },
+    "2027-02-08": {
+     "equipmentCycle": true,
+     "cycleWeek": 5,
+     "morningIndex": 2,
+     "label": "B · одна нога, ленты и плечи",
+     "list": [
+      [
+       "lunge",
+       "3 × 8–12 на ногу"
+      ],
+      [
+       "bandPress",
+       "2 × 10–15"
+      ],
+      [
+       "archhold",
+       "2 × 25–30 сек"
+      ],
+      [
+       "bridge1",
+       "3 × 8–10 на ногу"
+      ],
+      [
+       "bandRow",
+       "3 × 12–20"
+      ],
+      [
+       "climber",
+       "3 × 12–16 на ногу"
+      ]
+     ],
+     "stretch": "upper",
+     "focus": "Болгарские пока с весом тела. Мост — в твоём рабочем диапазоне 8–10, без требования сразу делать 15–20.",
+     "kind": "S",
+     "template": "B",
+     "warmupId": "cmple9fw65w",
+     "phaseNote": "Сравни с первым выполнением этого комплекса: повторы, выбранная лента и запас сил. Без максимальных тестов и обязательного прибавления.",
+     "review": "Подведи итоги месяца: замер талии в привычных условиях и результаты основных упражнений. Вес не нужен."
+    }
+   },
+   "videoVerification": {
+    "0UaaTVKpd2g": {
+     "id": "0UaaTVKpd2g",
+     "status": "available",
+     "title": "5 MIN WARM UP | Do This Before Your Home or Gym Workouts",
+     "author": "Oliver Sjostrom",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D0UaaTVKpd2g&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "0ZkuKwjyWtI": {
+     "id": "0ZkuKwjyWtI",
+     "status": "available",
+     "title": "5 Min UPPER BODY COOL DOWN STRETCH | Post Workout",
+     "author": "Tom Peto Training",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D0ZkuKwjyWtI&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "21pQ0lN-LiI": {
+     "id": "21pQ0lN-LiI",
+     "status": "available",
+     "title": "One Arm Row Tutorial | Kettlebell (mit und ohne Bank)",
+     "author": "Johannes Kwella",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D21pQ0lN-LiI&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "2W_utOaVQtw": {
+     "id": "2W_utOaVQtw",
+     "status": "available",
+     "title": "Утренняя ЗАРЯДКА! Энергия на ВЕСЬ ДЕНЬ с ПРЯМОЙ СПИНОЙ!",
+     "author": "Ivan Krasavin",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D2W_utOaVQtw&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "2iIKil6wK1E": {
+     "id": "2iIKil6wK1E",
+     "status": "available",
+     "title": "Grab the Goblet Squat by the Horns | StrongFirst",
+     "author": "StrongFirst",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D2iIKil6wK1E&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "4AJhkNwU_38": {
+     "id": "4AJhkNwU_38",
+     "status": "available",
+     "title": "WARM UP | Do This Before Your Workouts | No Equipment | 5 Minutes | Get Warm, Mobilise and Activate",
+     "author": "Alex Crockford",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D4AJhkNwU_38&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "9JW83TriIs8": {
+     "id": "9JW83TriIs8",
+     "status": "available",
+     "title": "Resistance Band Overhead Press | Exercise Demo (Form and Technique)",
+     "author": "JayTaylor",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D9JW83TriIs8&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "9eVB3V3YFcg": {
+     "id": "9eVB3V3YFcg",
+     "status": "available",
+     "title": "How to Do a Kettlebell Deadlift (Perfect Form for Beginners)",
+     "author": "Brittany van Schravendijk",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D9eVB3V3YFcg&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "9eydA0oKJa0": {
+     "id": "9eydA0oKJa0",
+     "status": "available",
+     "title": "5 MIN FULL BODY WARM UP AT HOME | No Equipment",
+     "author": "Tom Peto Training",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D9eydA0oKJa0&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "C2TDRZW6ai4": {
+     "id": "C2TDRZW6ai4",
+     "status": "available",
+     "title": "Зарядка БЕЗ коврика и БЕЗ прыжков | Домашняя тренировка | Всё тело СТОЯ за 15 минут",
+     "author": "Pavel Zenyuk - Home Workouts",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DC2TDRZW6ai4&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "FpeXq8U6KdA": {
+     "id": "FpeXq8U6KdA",
+     "status": "available",
+     "title": "How To Do A Kettlebell Sumo Deadlift",
+     "author": "Danny Nichols Fitness",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DFpeXq8U6KdA&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "Hsxv_JPf9LQ": {
+     "id": "Hsxv_JPf9LQ",
+     "status": "available",
+     "title": "Seated Resistance Band Row",
+     "author": "NeuStrength | Kettlebells, Mobility & Surf Fitness",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DHsxv_JPf9LQ&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "HtJv4Gv5HTQ": {
+     "id": "HtJv4Gv5HTQ",
+     "status": "available",
+     "title": "5 Min FULL BODY POST WORKOUT COOL DOWN STRETCH ROUTINE | Follow Along",
+     "author": "Tom Peto Training",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DHtJv4Gv5HTQ&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "IYtubDQenJk": {
+     "id": "IYtubDQenJk",
+     "status": "available",
+     "title": "Утренняя ЗАРЯДКА за 15 минут! Зарядись ЭНЕРГИЕЙ на Весь День!",
+     "author": "Ivan Krasavin",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DIYtubDQenJk&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "Jcn93rBhUps": {
+     "id": "Jcn93rBhUps",
+     "status": "available",
+     "title": "Pull-Apart | Resistance Bands",
+     "author": "STRAFFR",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DJcn93rBhUps&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "QF7pYMrGeCY": {
+     "id": "QF7pYMrGeCY",
+     "status": "available",
+     "title": "5 Min Full Body Cool Down Stretches - Do After Every Workout",
+     "author": "Oliver Sjostrom",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DQF7pYMrGeCY&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "RsNsIiNa6rY": {
+     "id": "RsNsIiNa6rY",
+     "status": "available",
+     "title": "5 Min LOWER BODY STRETCH | Flexibility, Mobility & Recovery",
+     "author": "Alex Crockford",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DRsNsIiNa6rY&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "TkCQ0f8bd-g": {
+     "id": "TkCQ0f8bd-g",
+     "status": "available",
+     "title": "Утренняя ЗАРЯДКА за 10 минут! Убери ОТЕКИ и зарядись ЭНЕРГИЕЙ!",
+     "author": "Ivan Krasavin",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DTkCQ0f8bd-g&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "Y8Vl5plOQDY": {
+     "id": "Y8Vl5plOQDY",
+     "status": "available",
+     "title": "DO THIS QUICK WARMUP BEFORE YOUR WORKOUT | Rowan Row",
+     "author": "Rowan Row",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DY8Vl5plOQDY&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "_6-k5-w1bZw": {
+     "id": "_6-k5-w1bZw",
+     "status": "available",
+     "title": "5 MIN WARM UP | FULL BODY WARMUP FOR AT HOME WORKOUTS | TIFFxDAN",
+     "author": "TIFF x DAN",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D_6-k5-w1bZw&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "cmple9fw65w": {
+     "id": "cmple9fw65w",
+     "status": "available",
+     "title": "5 MIN WARM UP | Do This Before Your Home or Gym Workouts",
+     "author": "Oliver Sjostrom",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dcmple9fw65w&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "iB0dJwAWdtQ": {
+     "id": "iB0dJwAWdtQ",
+     "status": "available",
+     "title": "How to warm-up before a HIIT session | The Body Coach",
+     "author": "The Body Coach TV by Joe Wicks",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DiB0dJwAWdtQ&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "jTtBY4syEYs": {
+     "id": "jTtBY4syEYs",
+     "status": "available",
+     "title": "Простая УТРЕННЯЯ ГИМНАСТИКА за 10 минут! Начни ИДЕАЛЬНОЕ УТРО!",
+     "author": "Ivan Krasavin",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DjTtBY4syEYs&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "qP3qobZJZQI": {
+     "id": "qP3qobZJZQI",
+     "status": "available",
+     "title": "Активная Утренняя Зарядка Дома за 12 минут! Разбуди Всё Тело!",
+     "author": "Ivan Krasavin",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DqP3qobZJZQI&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "wjqppYuWqMI": {
+     "id": "wjqppYuWqMI",
+     "status": "available",
+     "title": "Band Lateral Raise",
+     "author": "Testosterone Nation",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DwjqppYuWqMI&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "x1glJKJOVIU": {
+     "id": "x1glJKJOVIU",
+     "status": "available",
+     "title": "КАЖДЫЙ МУЖЧИНА ДОЛЖЕН ДЕЛАТЬ ЭТО ЕЖЕДНЕВНО!",
+     "author": "ATLETIZM",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dx1glJKJOVIU&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "yWyMpfvd7Vo": {
+     "id": "yWyMpfvd7Vo",
+     "status": "available",
+     "title": "Kettlebell Reverse Lunge for Beginners | Try This Progression",
+     "author": "KBSTRONGER Kettlebell Training ",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DyWyMpfvd7Vo&format=json",
+     "verification": "metadata_only_not_visual_review"
+    },
+    "y_DkMlSAlMA": {
+     "id": "y_DkMlSAlMA",
+     "status": "available",
+     "title": "How To Do Jackknife Sit Ups | Exercise Demo",
+     "author": "OriGym",
+     "oembed_url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dy_DkMlSAlMA&format=json",
+     "verification": "metadata_only_not_visual_review"
+    }
+   },
+   "videoVerificationScope": "Доступность, автор и название проверены через YouTube oEmbed; это не визуальный просмотр роликов и не проверка техники пользователя."
+  }
  }
 }
