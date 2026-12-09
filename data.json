@@ -351,6 +351,44 @@
     "hollow": "Понравилась; выполнил 30 секунд",
     "programC": "Слишком много удержаний подряд; перемешать с упражнениями на повторы"
    }
+  },
+  "2026-12-07": {
+   "steps": 14791,
+   "activeMin": 147,
+   "activeKcal": 1199,
+   "kcal": 2823,
+   "km": 9.13,
+   "workout": "Кардио (круговая)",
+   "workoutMin": 35,
+   "workoutDuration": "34:37",
+   "workoutTimerDuration": "34:34",
+   "workoutKcal": 403,
+   "workoutTotalKcal": 403,
+   "hrAvg": 151,
+   "hrMax": 179
+  },
+  "2026-12-08": {
+   "steps": 11483,
+   "activeMin": 117,
+   "activeKcal": 778,
+   "kcal": 2440,
+   "km": 9.32
+  },
+  "2026-12-09": {
+   "steps": 17351,
+   "activeMin": 226,
+   "activeKcal": 1929,
+   "kcal": 3124,
+   "km": 18.00,
+   "workout": "Силовая A",
+   "workoutMin": 63,
+   "workoutDuration": "1:02:56",
+   "workoutTimerDuration": "1:02:53",
+   "workoutKcal": 507,
+   "workoutTotalKcal": 507,
+   "hrAvg": 113,
+   "hrMax": 147,
+   "notes": "Активность по скриншоту Samsung Health на 19:38; промежуточные показатели за день."
   }
  },
  "programs": {
